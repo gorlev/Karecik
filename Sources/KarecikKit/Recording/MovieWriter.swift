@@ -101,8 +101,11 @@ public final class MovieWriter: @unchecked Sendable {
     public func append(_ sample: CMSampleBuffer, to track: Track) {
         guard sample.isValid else { return }
         queue.sync {
-            guard !isClosed, writer.status == .writing else { return }
-            if track == .video { appendPicture(sample) } else { appendSound(sample, to: track) }
+            guard !isClosed else { return }
+            // The encoder works on its own time, so it may also have failed since the last sample.
+            if writer.status == .writing {
+                if track == .video { appendPicture(sample) } else { appendSound(sample, to: track) }
+            }
             if writer.status == .failed, !reportedFailure {
                 reportedFailure = true
                 onFailure?(writer.error ?? CocoaError(.fileWriteUnknown))
