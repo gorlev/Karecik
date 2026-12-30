@@ -40,7 +40,7 @@ struct PrivacyPane: View {
             }
         }
         .confirmationDialog("Delete every capture in the library?", isPresented: $asksClear) {
-            Button("Delete All", role: .destructive) { library.items.forEach(library.delete) }
+            Button("Delete All", role: .destructive) { library.delete(Set(library.items.map(\.id))) }
         } message: { Text("This also deletes pinned captures and cannot be undone. Files in your folder stay.") }
         .task {
             while !Task.isCancelled {

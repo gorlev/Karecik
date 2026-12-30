@@ -125,6 +125,13 @@ final class StatusItem: NSObject {
             nil,
             ActionMenuItem(.pinClipboard),
         ]
+        if PinController.pins.contains(where: \.clickThrough) {
+            // Pins that let clicks through cannot be clicked, so the way back is here.
+            items.append(ActionMenuItem(String(localized: "Make Pins Clickable"), symbol: "cursorarrow.click") { PinController.setClickThrough(false) })
+        }
+        if !PinController.pins.isEmpty {
+            items.append(ActionMenuItem(String(localized: "Close All Pins"), symbol: "pin.slash") { PinController.closeAll() })
+        }
         items += [
             nil,
             ActionMenuItem(.showSettings, key: ","),
