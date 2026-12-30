@@ -142,6 +142,22 @@ private func capture(_ date: Date = Date(), app: String = "Safari") -> Capture {
         #expect(store(root).items.last?.pinned == true)
     }
 
+    @Test func deleteAllCanKeepStarred() async throws {
+        let root = temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = store(root)
+        let plain = try #require(library.add(capture()))
+        let starred = try #require(library.add(capture()))
+        library.setPinned(true, ids: [starred.id])
+        library.deleteAll(keepStarred: true)
+        await library.settle()
+        #expect(library.items.map(\.id) == [starred.id])
+        #expect(!FileManager.default.fileExists(atPath: library.folder(for: plain).path))
+        library.deleteAll(keepStarred: false)
+        await library.settle()
+        #expect(store(root).items.isEmpty)
+    }
+
     @Test func deletingBeforeTheWriteFinishedLeavesNothing() async throws {
         let root = temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }

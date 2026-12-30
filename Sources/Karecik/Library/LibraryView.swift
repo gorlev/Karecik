@@ -11,6 +11,7 @@ struct LibraryActions {
     var setStarred: (Bool, [LibraryItem]) -> Void = { _, _ in }
     var reveal: ([LibraryItem]) -> Void = { _ in }
     var delete: ([LibraryItem]) -> Void = { _ in }
+    var deleteAll: () -> Void = {}
     var quickLook: ([LibraryItem]) -> [URL] = { _ in [] }
     var file: (LibraryItem) -> URL? = { _ in nil }
     var thumbnail: (LibraryItem) async -> NSImage? = { _ in nil }
@@ -63,6 +64,9 @@ struct LibraryView: View {
             }
             .pickerStyle(.segmented).labelsHidden().fixedSize()
             .help("Thumbnail size")
+            Button(action: actions.deleteAll) { Image(systemName: "trash").frame(width: 20, height: 20) }
+                .disabled(model.all.isEmpty)
+                .help("Delete all captures").accessibilityLabel("Delete all captures")
         }
         // Leading room for the window buttons, which sit over this bar.
         .padding(.leading, 80).padding(.trailing, Theme.s4)

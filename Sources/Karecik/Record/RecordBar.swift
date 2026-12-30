@@ -60,7 +60,7 @@ struct RecordBar: View {
             if microphoneDenied {
                 HStack(spacing: Theme.s2) {
                     Image(systemName: "mic.slash").foregroundStyle(Theme.ember)
-                    Text("Karecik may not use the microphone.").font(.system(size: 12))
+                    Text("Karecik is not allowed to use the microphone.").font(.system(size: 12))
                     Spacer()
                     Button(action: onMicrophoneSettings) { Text("Open Settings") }.buttonStyle(PanelButtonStyle())
                 }

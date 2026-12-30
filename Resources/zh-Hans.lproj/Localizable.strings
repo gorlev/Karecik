@@ -373,7 +373,9 @@
 "The library is empty." = "图库是空的。";
 "%lld in the library. Saved files stay." = "图库中有 %lld 张截图。已存储的文件会保留。";
 "Delete All" = "全部删除";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "钉住的截图也会一并删除，且无法撤销。你文件夹中的文件会保留。";
+"Keep Starred" = "保留星标截图";
+"This cannot be undone. Files in your folder stay." = "此操作无法撤销。你文件夹中的文件会保留。";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "已加星标的截图也会一并删除，且无法撤销。你文件夹中的文件会保留。";
 "Change…" = "更改…";
 "Allow…" = "允许…";
 "Allowed" = "已允许";
@@ -386,7 +388,7 @@
 "System audio" = "系统声音";
 "Highlight clicks" = "突出显示点按";
 "Show pointer" = "显示指针";
-"Karecik may not use the microphone." = "Karecik 没有麦克风权限。";
+"Karecik is not allowed to use the microphone." = "Karecik 没有麦克风权限。";
 "Open Settings" = "打开设置";
 "Recording starts in %lld" = "%lld 秒后开始录制";
 "Saving…" = "正在存储…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "停止录制";
 
 /* Sample picture */
-"Season 2026" = "2026 年产季";
-"Orchard" = "果园";
-"New order" = "新订单";
-"Good morning, Deniz" = "早上好，Deniz";
-"Apricots are three days ahead of last year." = "今年的杏比去年早熟三天。";
-"Harvest by week" = "每周收成";
 
 /* Saving */
 "Folder" = "文件夹";
@@ -454,7 +450,7 @@
 "Second" = "秒";
 "Window title" = "窗口标题";
 "Counter" = "序号";
-"Random letters" = "随机字母";
+"Random characters" = "随机字符";
 "Karecik {date} at {time}" = "Karecik {date} {time}";
 
 /* Library */

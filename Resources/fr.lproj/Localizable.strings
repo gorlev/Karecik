@@ -373,7 +373,9 @@
 "The library is empty." = "La bibliothèque est vide.";
 "%lld in the library. Saved files stay." = "Captures dans la bibliothèque : %lld. Les fichiers enregistrés sont conservés.";
 "Delete All" = "Tout supprimer";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "Vos favoris seront aussi supprimés. Cette opération est irréversible. Les fichiers de votre dossier sont conservés.";
+"Keep Starred" = "Garder les favoris";
+"This cannot be undone. Files in your folder stay." = "Cette opération est irréversible. Les fichiers de votre dossier sont conservés.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "Vos favoris seront aussi supprimés. Cette opération est irréversible. Les fichiers de votre dossier sont conservés.";
 "Change…" = "Modifier…";
 "Allow…" = "Autoriser…";
 "Allowed" = "Autorisé";
@@ -386,7 +388,7 @@
 "System audio" = "Son du système";
 "Highlight clicks" = "Mettre les clics en évidence";
 "Show pointer" = "Afficher le pointeur";
-"Karecik may not use the microphone." = "Karecik n’a pas accès au micro.";
+"Karecik is not allowed to use the microphone." = "Karecik n’a pas accès au micro.";
 "Open Settings" = "Ouvrir les réglages";
 "Recording starts in %lld" = "L’enregistrement commence dans %lld";
 "Saving…" = "Finalisation…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Arrêter l’enregistrement";
 
 /* Sample picture */
-"Season 2026" = "Saison 2026";
-"Orchard" = "Verger";
-"New order" = "Nouvelle commande";
-"Good morning, Deniz" = "Bonjour Deniz";
-"Apricots are three days ahead of last year." = "Les abricots ont trois jours d’avance sur l’an dernier.";
-"Harvest by week" = "Récolte par semaine";
 
 /* Saving */
 "Folder" = "Dossier";
@@ -454,7 +450,7 @@
 "Second" = "Seconde";
 "Window title" = "Titre de la fenêtre";
 "Counter" = "Compteur";
-"Random letters" = "Lettres aléatoires";
+"Random characters" = "Caractères aléatoires";
 "Karecik {date} at {time}" = "Karecik {date} à {time}";
 
 /* Library */

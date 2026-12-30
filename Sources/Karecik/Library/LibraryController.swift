@@ -124,6 +124,7 @@ final class LibraryController: NSObject, NSWindowDelegate {
             setStarred: { [store] starred, items in store.setPinned(starred, ids: Set(items.map(\.id))) },
             reveal: { [store] items in NSWorkspace.shared.activateFileViewerSelecting(items.map(store.folder)) },
             delete: { [weak self] in self?.confirmDelete($0) },
+            deleteAll: { [weak self] in self?.confirmDeleteAll() },
             quickLook: { [weak self] items in items.compactMap { self?.file($0) } },
             file: { [weak self] in self?.file($0) },
             thumbnail: { [store] in await store.loadThumbnail(for: $0) },
@@ -166,6 +167,28 @@ final class LibraryController: NSObject, NSWindowDelegate {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
             Toast.show(String(localized: "Text copied"), detail: text, symbol: "text.viewfinder")
+        }
+    }
+
+    private func confirmDeleteAll() {
+        guard !store.items.isEmpty, let window else { return }
+        let starred = store.items.count(where: \.pinned), offersKeep = starred > 0 && starred < store.items.count
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Delete every capture in the library?")
+        alert.informativeText = starred > 0
+            ? String(localized: "This also deletes starred captures and cannot be undone. Files in your folder stay.")
+            : String(localized: "This cannot be undone. Files in your folder stay.")
+        alert.addButton(withTitle: String(localized: "Delete All")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        if offersKeep { alert.addButton(withTitle: String(localized: "Keep Starred")) }
+        // Return must not empty the library.
+        alert.buttons[0].keyEquivalent = ""
+        alert.beginSheetModal(for: window) { [weak self] response in
+            MainActor.assumeIsolated {
+                guard response != .alertSecondButtonReturn, let self else { return }
+                self.store.deleteAll(keepStarred: response == .alertThirdButtonReturn)
+                self.model.clearSelection()
+            }
         }
     }
 

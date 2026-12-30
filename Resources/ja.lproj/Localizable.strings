@@ -373,7 +373,9 @@
 "The library is empty." = "ライブラリは空です。";
 "%lld in the library. Saved files stay." = "ライブラリに%lld件あります。保存したファイルは残ります。";
 "Delete All" = "すべて削除";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "ピン留めしたキャプチャも削除されます。この操作は取り消せません。フォルダ内のファイルは残ります。";
+"Keep Starred" = "スター付きを残す";
+"This cannot be undone. Files in your folder stay." = "この操作は取り消せません。フォルダ内のファイルは残ります。";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "スター付きのキャプチャも削除されます。この操作は取り消せません。フォルダ内のファイルは残ります。";
 "Change…" = "変更…";
 "Allow…" = "許可…";
 "Allowed" = "許可済み";
@@ -386,7 +388,7 @@
 "System audio" = "システムオーディオ";
 "Highlight clicks" = "クリックを強調表示";
 "Show pointer" = "ポインタを表示";
-"Karecik may not use the microphone." = "Karecikにマイクの使用が許可されていません。";
+"Karecik is not allowed to use the microphone." = "Karecikにマイクの使用が許可されていません。";
 "Open Settings" = "設定を開く";
 "Recording starts in %lld" = "%lld秒後に収録を開始します";
 "Saving…" = "保存中…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "収録を停止";
 
 /* Sample picture */
-"Season 2026" = "2026年シーズン";
-"Orchard" = "果樹園";
-"New order" = "新規注文";
-"Good morning, Deniz" = "おはよう、Denizさん";
-"Apricots are three days ahead of last year." = "あんずは昨年より3日早く実っています。";
-"Harvest by week" = "週ごとの収穫量";
 
 /* Saving */
 "Folder" = "フォルダ";
@@ -454,7 +450,7 @@
 "Second" = "秒";
 "Window title" = "ウインドウタイトル";
 "Counter" = "連番";
-"Random letters" = "ランダムな英字";
+"Random characters" = "ランダムな英数字";
 "Karecik {date} at {time}" = "Karecik {date} {time}";
 
 /* Library */

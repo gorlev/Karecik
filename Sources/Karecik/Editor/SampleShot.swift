@@ -20,7 +20,7 @@ enum SampleShot {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
                         Circle().fill(leaf).frame(width: 18, height: 18)
-                        Text("Orchard").font(.system(size: 16, weight: .bold))
+                        Text(verbatim: "Orchard").font(.system(size: 16, weight: .bold))
                     }
                     .padding(.bottom, 22)
                     ForEach(["Overview", "Harvest", "Orders", "Growers", "Reports"], id: \.self) { name in
@@ -29,18 +29,18 @@ enum SampleShot {
                             .background(name == "Overview" ? leaf.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 7))
                     }
                     Spacer()
-                    Text("Season 2026").font(.system(size: 11)).foregroundStyle(ink.opacity(0.5))
+                    Text(verbatim: "Season 2026").font(.system(size: 11)).foregroundStyle(ink.opacity(0.5))
                 }
                 .padding(20).frame(width: 190).background(Color(red: 0.955, green: 0.96, blue: 0.95))
 
                 VStack(alignment: .leading, spacing: 20) {
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Good morning, Melisa").font(.system(size: 24, weight: .bold))
-                            Text("Apricots are three days ahead of last year.").font(.system(size: 13)).foregroundStyle(ink.opacity(0.6))
+                            Text(verbatim: "Good morning, Melisa").font(.system(size: 24, weight: .bold))
+                            Text(verbatim: "Apricots are three days ahead of last year.").font(.system(size: 13)).foregroundStyle(ink.opacity(0.6))
                         }
                         Spacer()
-                        Text("New order").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                        Text(verbatim: "New order").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                             .padding(.horizontal, 16).frame(height: 34).background(leaf, in: RoundedRectangle(cornerRadius: 8))
                     }
                     HStack(spacing: 14) {
@@ -49,7 +49,7 @@ enum SampleShot {
                         card("Revenue", "₺ 86,400", "+8%")
                     }
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Harvest by week").font(.system(size: 13, weight: .semibold))
+                        Text(verbatim: "Harvest by week").font(.system(size: 13, weight: .semibold))
                         HStack(alignment: .bottom, spacing: 16) {
                             ForEach(bars.indices, id: \.self) { i in
                                 RoundedRectangle(cornerRadius: 5).fill(i == 7 ? Color(red: 0.96, green: 0.6, blue: 0.3) : leaf.opacity(0.3)).frame(height: 150 * bars[i])

@@ -146,6 +146,8 @@ final class LibraryStore {
 
     func delete(_ ids: Set<UUID>) { remove(ids) }
 
+    func deleteAll(keepStarred: Bool) { remove(Set(items.filter { !(keepStarred && $0.pinned) }.map(\.id))) }
+
     func setPinned(_ pinned: Bool, ids: Set<UUID>) {
         for id in ids { change(id) { $0.pinned = pinned } }
     }

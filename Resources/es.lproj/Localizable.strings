@@ -373,7 +373,9 @@
 "The library is empty." = "La biblioteca está vacía.";
 "%lld in the library. Saved files stay." = "Capturas en la biblioteca: %lld. Los archivos guardados se conservan.";
 "Delete All" = "Eliminar todo";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "También se eliminarán las capturas fijadas. Esta acción no se puede deshacer. Los archivos de tu carpeta se conservan.";
+"Keep Starred" = "Conservar las que tienen estrella";
+"This cannot be undone. Files in your folder stay." = "Esta acción no se puede deshacer. Los archivos de tu carpeta se conservan.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "También se eliminarán las capturas con estrella. Esta acción no se puede deshacer. Los archivos de tu carpeta se conservan.";
 "Change…" = "Cambiar…";
 "Allow…" = "Permitir…";
 "Allowed" = "Permitido";
@@ -386,7 +388,7 @@
 "System audio" = "Audio del sistema";
 "Highlight clicks" = "Resaltar clics";
 "Show pointer" = "Mostrar puntero";
-"Karecik may not use the microphone." = "Karecik no tiene permiso para usar el micrófono.";
+"Karecik is not allowed to use the microphone." = "Karecik no tiene permiso para usar el micrófono.";
 "Open Settings" = "Abrir Ajustes";
 "Recording starts in %lld" = "La grabación empieza en %lld s";
 "Saving…" = "Guardando…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Detener grabación";
 
 /* Sample picture */
-"Season 2026" = "Temporada 2026";
-"Orchard" = "Huerto";
-"New order" = "Nuevo pedido";
-"Good morning, Deniz" = "Buenos días, Deniz";
-"Apricots are three days ahead of last year." = "Los albaricoques van tres días por delante del año pasado.";
-"Harvest by week" = "Cosecha por semana";
 
 /* Saving */
 "Folder" = "Carpeta";
@@ -454,7 +450,7 @@
 "Second" = "Segundo";
 "Window title" = "Título de la ventana";
 "Counter" = "Contador";
-"Random letters" = "Letras al azar";
+"Random characters" = "Caracteres al azar";
 "Karecik {date} at {time}" = "Karecik {date} a las {time}";
 
 /* Library */

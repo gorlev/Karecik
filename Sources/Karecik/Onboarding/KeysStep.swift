@@ -56,7 +56,8 @@ struct KeysStep: View {
                     VStack(spacing: 3) {
                         Image(systemName: item.action.symbol).font(.system(size: 14)).frame(height: 18)
                             .symbolEffect(.bounce, value: fired)
-                        Text(item.name).font(.system(size: 11, weight: .medium)).fixedSize()
+                        Text(item.name).font(.system(size: 11, weight: .medium)).multilineTextAlignment(.center)
+                            .lineLimit(2).minimumScaleFactor(0.8).frame(height: 28, alignment: .top)
                     }
                     .foregroundStyle(fired ? AnyShapeStyle(Theme.ember) : AnyShapeStyle(.secondary))
                 }

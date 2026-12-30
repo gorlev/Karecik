@@ -147,7 +147,7 @@ private extension FilenameTemplate.Token {
         case .width: String(localized: "Width")
         case .height: String(localized: "Height")
         case .counter: String(localized: "Counter")
-        case .random: String(localized: "Random letters")
+        case .random: String(localized: "Random characters")
         }
     }
 }

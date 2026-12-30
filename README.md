@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gorlev/karecik/actions/workflows/ci.yml"><img src="https://github.com/gorlev/karecik/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/gorlev/Karecik/actions/workflows/ci.yml"><img src="https://github.com/gorlev/Karecik/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-16181D" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/dependencies-none-16181D" alt="No dependencies">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-FF4F1F" alt="GNU GPL v3"></a>
@@ -22,8 +22,8 @@
 <p align="center"><img src="docs/images/demo.svg" width="860" alt="Karecik selects a window, marks it up, hides private details, and puts a backdrop behind it"></p>
 
 <p align="center">
-  <a href="https://github.com/gorlev/karecik/releases/latest/download/Karecik.dmg"><b>Download for macOS</b></a> &nbsp;·&nbsp;
-  <a href="https://gorlev.github.io/karecik/">Website</a> &nbsp;·&nbsp;
+  <a href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik.dmg"><b>Download for macOS</b></a> &nbsp;·&nbsp;
+  <a href="https://gorlev.github.io/Karecik/">Website</a> &nbsp;·&nbsp;
   <a href="#build-it-yourself">Build it yourself</a>
 </p>
 
@@ -74,7 +74,7 @@ In the editor every tool has a letter: <kbd>A</kbd> arrow, <kbd>T</kbd> text, <k
 
 ## Install
 
-1. Download [Karecik.dmg](https://github.com/gorlev/karecik/releases/latest/download/Karecik.dmg). One file for Apple silicon and Intel, macOS 14 or later.
+1. Download [Karecik.dmg](https://github.com/gorlev/Karecik/releases/latest/download/Karecik.dmg). One file for Apple silicon and Intel, macOS 14 or later.
 2. Drag Karecik into Applications and open it.
 3. macOS blocks the first launch, because the app is not notarized by Apple. Open System Settings > Privacy & Security, scroll down, and choose **Open Anyway**.
 
@@ -83,8 +83,8 @@ In the editor every tool has a letter: <kbd>A</kbd> arrow, <kbd>T</kbd> text, <k
 With Xcode 26 or later:
 
 ```bash
-git clone https://github.com/gorlev/karecik.git
-cd karecik
+git clone https://github.com/gorlev/Karecik.git
+cd Karecik
 ./build.sh --open
 ```
 

@@ -87,6 +87,6 @@ private final class FileMenu: NSObject, NSMenuDelegate {
 }
 
 enum AppInfo {
-    static let repository = URL(string: "https://github.com/gorlev/karecik")!
+    static let repository = URL(string: "https://github.com/gorlev/Karecik")!
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev" }
 }

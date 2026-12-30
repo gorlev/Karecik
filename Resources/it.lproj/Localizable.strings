@@ -373,7 +373,9 @@
 "The library is empty." = "La libreria è vuota.";
 "%lld in the library. Saved files stay." = "Catture nella libreria: %lld. I file salvati restano.";
 "Delete All" = "Elimina tutto";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "Verranno eliminati anche gli screenshot fissati. L’operazione non può essere annullata. I file nella tua cartella restano.";
+"Keep Starred" = "Mantieni quelle con stella";
+"This cannot be undone. Files in your folder stay." = "L’operazione non può essere annullata. I file nella tua cartella restano.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "Verranno eliminati anche gli screenshot con stella. L’operazione non può essere annullata. I file nella tua cartella restano.";
 "Change…" = "Cambia…";
 "Allow…" = "Consenti…";
 "Allowed" = "Consentito";
@@ -386,7 +388,7 @@
 "System audio" = "Audio di sistema";
 "Highlight clicks" = "Evidenzia i clic";
 "Show pointer" = "Mostra il puntatore";
-"Karecik may not use the microphone." = "Karecik non ha il permesso di usare il microfono.";
+"Karecik is not allowed to use the microphone." = "Karecik non ha il permesso di usare il microfono.";
 "Open Settings" = "Apri Impostazioni";
 "Recording starts in %lld" = "La registrazione inizia tra %lld s";
 "Saving…" = "Salvataggio…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Interrompi registrazione";
 
 /* Sample picture */
-"Season 2026" = "Stagione 2026";
-"Orchard" = "Frutteto";
-"New order" = "Nuovo ordine";
-"Good morning, Deniz" = "Buongiorno, Deniz";
-"Apricots are three days ahead of last year." = "Le albicocche sono in anticipo di tre giorni sull’anno scorso.";
-"Harvest by week" = "Raccolto settimanale";
 
 /* Saving */
 "Folder" = "Cartella";
@@ -454,7 +450,7 @@
 "Second" = "Secondo";
 "Window title" = "Titolo della finestra";
 "Counter" = "Contatore";
-"Random letters" = "Lettere casuali";
+"Random characters" = "Caratteri casuali";
 "Karecik {date} at {time}" = "Karecik {date} alle {time}";
 
 /* Library */

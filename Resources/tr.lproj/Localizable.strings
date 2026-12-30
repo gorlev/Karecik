@@ -373,7 +373,9 @@
 "The library is empty." = "Kitaplık boş.";
 "%lld in the library. Saved files stay." = "Kitaplıkta %lld yakalama var. Kaydedilen dosyalar kalır.";
 "Delete All" = "Tümünü sil";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "Sabitlenen yakalamalar da silinir ve bu geri alınamaz. Klasöründeki dosyalar kalır.";
+"Keep Starred" = "Yıldızlıları koru";
+"This cannot be undone. Files in your folder stay." = "Bu geri alınamaz. Klasöründeki dosyalar kalır.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "Yıldızlı yakalamalar da silinir ve bu geri alınamaz. Klasöründeki dosyalar kalır.";
 "Change…" = "Değiştir…";
 "Allow…" = "İzin ver…";
 "Allowed" = "İzin verildi";
@@ -386,7 +388,7 @@
 "System audio" = "Sistem sesi";
 "Highlight clicks" = "Tıklamaları vurgula";
 "Show pointer" = "İmleci göster";
-"Karecik may not use the microphone." = "Karecik’in mikrofon izni yok.";
+"Karecik is not allowed to use the microphone." = "Karecik’in mikrofon izni yok.";
 "Open Settings" = "Ayarları aç";
 "Recording starts in %lld" = "Kayıt %lld sn içinde başlıyor";
 "Saving…" = "Kaydediliyor…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Kaydı durdur";
 
 /* Sample picture */
-"Season 2026" = "2026 sezonu";
-"Orchard" = "Meyve bahçesi";
-"New order" = "Yeni sipariş";
-"Good morning, Melisa" = "Günaydın Melisa";
-"Apricots are three days ahead of last year." = "Kayısılar geçen yıldan üç gün önde.";
-"Harvest by week" = "Haftalık hasat";
 
 /* Saving */
 "Folder" = "Klasör";
@@ -454,7 +450,7 @@
 "Second" = "Saniye";
 "Window title" = "Pencere adı";
 "Counter" = "Sayaç";
-"Random letters" = "Rastgele harf";
+"Random characters" = "Rastgele karakter";
 "Karecik {date} at {time}" = "Karecik {date} {time}";
 
 /* Library */

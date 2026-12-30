@@ -373,7 +373,9 @@
 "The library is empty." = "보관함이 비어 있습니다.";
 "%lld in the library. Saved files stay." = "보관함에 %lld개가 있습니다. 저장된 파일은 그대로 유지됩니다.";
 "Delete All" = "모두 삭제";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "고정된 캡처도 삭제되며 실행 취소할 수 없습니다. 폴더에 있는 파일은 그대로 유지됩니다.";
+"Keep Starred" = "별표 항목 유지";
+"This cannot be undone. Files in your folder stay." = "실행 취소할 수 없습니다. 폴더에 있는 파일은 그대로 유지됩니다.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "별표를 추가한 캡처도 삭제되며 실행 취소할 수 없습니다. 폴더에 있는 파일은 그대로 유지됩니다.";
 "Change…" = "변경…";
 "Allow…" = "허용…";
 "Allowed" = "허용됨";
@@ -386,7 +388,7 @@
 "System audio" = "시스템 오디오";
 "Highlight clicks" = "클릭 강조";
 "Show pointer" = "포인터 표시";
-"Karecik may not use the microphone." = "Karecik에 마이크 사용 권한이 없습니다.";
+"Karecik is not allowed to use the microphone." = "Karecik에 마이크 사용 권한이 없습니다.";
 "Open Settings" = "설정 열기";
 "Recording starts in %lld" = "%lld초 후 녹화 시작";
 "Saving…" = "저장 중…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "녹화 중단";
 
 /* Sample picture */
-"Season 2026" = "2026 시즌";
-"Orchard" = "과수원";
-"New order" = "신규 주문";
-"Good morning, Deniz" = "좋은 아침이에요, Deniz 님";
-"Apricots are three days ahead of last year." = "살구가 작년보다 사흘 빠릅니다.";
-"Harvest by week" = "주간 수확량";
 
 /* Saving */
 "Folder" = "폴더";
@@ -454,7 +450,7 @@
 "Second" = "초";
 "Window title" = "윈도우 제목";
 "Counter" = "일련번호";
-"Random letters" = "임의 문자";
+"Random characters" = "임의 문자";
 "Karecik {date} at {time}" = "Karecik {date} {time}";
 
 /* Library */

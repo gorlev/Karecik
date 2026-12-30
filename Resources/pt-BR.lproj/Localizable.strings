@@ -373,7 +373,9 @@
 "The library is empty." = "A biblioteca está vazia.";
 "%lld in the library. Saved files stay." = "Itens na biblioteca: %lld. Os arquivos salvos não são apagados.";
 "Delete All" = "Apagar Tudo";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "Isso também apaga as capturas fixadas e não pode ser desfeito. Os arquivos da sua pasta não são apagados.";
+"Keep Starred" = "Manter as com estrela";
+"This cannot be undone. Files in your folder stay." = "Isso não pode ser desfeito. Os arquivos da sua pasta não são apagados.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "Isso também apaga as capturas com estrela e não pode ser desfeito. Os arquivos da sua pasta não são apagados.";
 "Change…" = "Alterar…";
 "Allow…" = "Permitir…";
 "Allowed" = "Permitido";
@@ -386,7 +388,7 @@
 "System audio" = "Áudio do sistema";
 "Highlight clicks" = "Destacar cliques";
 "Show pointer" = "Mostrar cursor";
-"Karecik may not use the microphone." = "O Karecik não tem permissão para usar o microfone.";
+"Karecik is not allowed to use the microphone." = "O Karecik não tem permissão para usar o microfone.";
 "Open Settings" = "Abrir Ajustes";
 "Recording starts in %lld" = "A gravação começa em %lld";
 "Saving…" = "Salvando…";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Parar Gravação";
 
 /* Sample picture */
-"Season 2026" = "Safra 2026";
-"Orchard" = "Pomar";
-"New order" = "Novo pedido";
-"Good morning, Deniz" = "Bom dia, Deniz";
-"Apricots are three days ahead of last year." = "Os damascos estão três dias adiantados em relação ao ano passado.";
-"Harvest by week" = "Colheita por semana";
 
 /* Saving */
 "Folder" = "Pasta";
@@ -454,7 +450,7 @@
 "Second" = "Segundo";
 "Window title" = "Título da janela";
 "Counter" = "Contador";
-"Random letters" = "Letras aleatórias";
+"Random characters" = "Caracteres aleatórios";
 "Karecik {date} at {time}" = "Karecik {date} às {time}";
 
 /* Library */

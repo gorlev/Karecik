@@ -373,7 +373,9 @@
 "The library is empty." = "Die Mediathek ist leer.";
 "%lld in the library. Saved files stay." = "Aufnahmen in der Mediathek: %lld. Gesicherte Dateien bleiben erhalten.";
 "Delete All" = "Alle löschen";
-"This also deletes pinned captures and cannot be undone. Files in your folder stay." = "Auch deine Favoriten werden gelöscht. Das kann nicht widerrufen werden. Dateien in deinem Ordner bleiben erhalten.";
+"Keep Starred" = "Favoriten behalten";
+"This cannot be undone. Files in your folder stay." = "Das kann nicht widerrufen werden. Dateien in deinem Ordner bleiben erhalten.";
+"This also deletes starred captures and cannot be undone. Files in your folder stay." = "Auch deine Favoriten werden gelöscht. Das kann nicht widerrufen werden. Dateien in deinem Ordner bleiben erhalten.";
 "Change…" = "Ändern …";
 "Allow…" = "Erlauben …";
 "Allowed" = "Erlaubt";
@@ -386,7 +388,7 @@
 "System audio" = "Systemton";
 "Highlight clicks" = "Klicks hervorheben";
 "Show pointer" = "Zeiger anzeigen";
-"Karecik may not use the microphone." = "Karecik darf das Mikrofon nicht verwenden.";
+"Karecik is not allowed to use the microphone." = "Karecik darf das Mikrofon nicht verwenden.";
 "Open Settings" = "Einstellungen öffnen";
 "Recording starts in %lld" = "Aufnahme startet in %lld";
 "Saving…" = "Wird gesichert …";
@@ -420,12 +422,6 @@
 "Stop Recording" = "Aufnahme stoppen";
 
 /* Sample picture */
-"Season 2026" = "Saison 2026";
-"Orchard" = "Obstgarten";
-"New order" = "Neue Bestellung";
-"Good morning, Deniz" = "Guten Morgen, Deniz";
-"Apricots are three days ahead of last year." = "Die Aprikosen sind drei Tage früher dran als letztes Jahr.";
-"Harvest by week" = "Ernte pro Woche";
 
 /* Saving */
 "Folder" = "Ordner";
@@ -454,7 +450,7 @@
 "Second" = "Sekunde";
 "Window title" = "Fenstertitel";
 "Counter" = "Zähler";
-"Random letters" = "Zufällige Zeichen";
+"Random characters" = "Zufällige Zeichen";
 "Karecik {date} at {time}" = "Karecik {date} um {time}";
 
 /* Library */
