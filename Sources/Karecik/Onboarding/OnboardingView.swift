@@ -59,7 +59,7 @@ struct OnboardingView: View {
                 ? "Nice catch. Real ones can be marked up, pinned, and shared." : "Drag over anything in the picture and let go.")
                 .frame(width: OnboardingController.size.width).offset(y: 32).transition(slideIn)
         case .keys:
-            KeysStep(frozen: model.frozen != nil)
+            KeysStep(keys: model.keys, frozen: model.frozen != nil)
                 .frame(width: OnboardingController.size.width).offset(y: 96).transition(slideIn)
         }
     }

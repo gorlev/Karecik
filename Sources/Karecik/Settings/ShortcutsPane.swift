@@ -93,12 +93,12 @@ private struct ShortcutField: View {
                     } else if let combo {
                         HStack(spacing: 5) { ForEach(Array(combo.glyphs.enumerated()), id: \.offset) { Text(verbatim: $0.element) } }
                     } else {
-                        Text("Record").foregroundStyle(.secondary)
+                        Text("Add").foregroundStyle(.secondary)
                     }
                 }
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .frame(minWidth: 72).frame(height: 22).padding(.horizontal, 6)
-                .background(.primary.opacity(hovering || recording ? 0.1 : 0.06), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .background(.primary.opacity(hovering || recording ? 0.1 : combo == nil ? 0 : 0.06), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Theme.ember, lineWidth: recording ? 1.5 : 0))
                 .contentShape(Rectangle())
             }

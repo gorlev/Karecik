@@ -1,4 +1,5 @@
 import AppKit
+import KarecikKit
 import SwiftUI
 
 enum SettingsTab: String, CaseIterable, Identifiable {
@@ -47,20 +48,39 @@ final class SettingsModel {
 }
 
 final class SettingsController {
-    static let sidebarWidth: CGFloat = 200, size = CGSize(width: 760, height: 600)
+    static let sidebarWidth: CGFloat = 200, size = CGSize(width: 760, height: 690)
     private static var window: NSWindow?
     private static let model = SettingsModel(remembers: true)
 
     static var snapshots: [Snapshot] {
         SettingsTab.allCases.map { tab in
-            Snapshot("settings-\(tab.rawValue)", size: size) {
-                HStack(spacing: 0) {
-                    SettingsSidebar(model: SettingsModel(tab: tab)).frame(width: sidebarWidth)
-                    Divider()
-                    SettingsPane(tab: tab)
-                }
-            }
+            Snapshot("settings-\(tab.rawValue)", size: size) { mockWindow(tab) { SettingsPane(tab: tab) } }
+        } + ["s3", "custom"].map { kind in
+            Snapshot("settings-upload-\(kind)", size: size) { mockUpload(kind) }
         }
+    }
+
+    private static func mockUpload(_ kind: String) -> some View {
+        // Registered values stay in memory, so the real preferences are not touched.
+        let store = UserDefaults(suiteName: "settings-snapshot") ?? .standard
+        store.register(defaults: ["uploadKind": kind])
+        return mockWindow(.upload) {
+            UploadPane(settings: AppSettings(store: store), secrets: NoSecrets()).formStyle(.grouped).tint(Theme.ember)
+        }
+    }
+
+    private static func mockWindow(_ tab: SettingsTab, @ViewBuilder pane: () -> some View) -> some View {
+        HStack(spacing: 0) {
+            SettingsSidebar(model: SettingsModel(tab: tab)).frame(width: sidebarWidth)
+            Divider()
+            pane()
+        }
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private struct NoSecrets: SecretStoring {
+        func get(_ name: String) -> String? { nil }
+        func set(_ value: String?, for name: String) -> Bool { false }
     }
 
     static func show() { show(nil) }
@@ -81,7 +101,9 @@ final class SettingsController {
         sidebar.maximumThickness = sidebarWidth
         sidebar.canCollapse = false
         split.addSplitViewItem(sidebar)
-        split.addSplitViewItem(NSSplitViewItem(viewController: NSHostingController(rootView: SettingsContent(model: model))))
+        let content = NSHostingController(rootView: SettingsContent(model: model))
+        content.sceneBridgingOptions = .title
+        split.addSplitViewItem(NSSplitViewItem(viewController: content))
 
         let window = SettingsWindow(contentViewController: split)
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]

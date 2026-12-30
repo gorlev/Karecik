@@ -2,15 +2,19 @@ import SwiftUI
 
 /// The main shortcuts as keys that go down when the real ones do.
 struct KeysStep: View {
+    var keys: KeyWatcher
     var frozen = false
-    @State private var keys = KeyWatcher()
     @State private var settings = AppSettings.shared
     @State private var login = LoginItem.shared
 
     var body: some View {
         VStack(spacing: 0) {
-            StepHeading(title: "Your keys", detail: "Hold these two, then press a number. Try it now.")
-            keyboard.padding(.top, Theme.s6)
+            if shortcuts.isEmpty {
+                StepHeading(title: "Your keys", detail: "You chose your own shortcuts. They are all in Settings.")
+            } else {
+                StepHeading(title: "Your keys", detail: "Hold these two, then press a number. Try it now.")
+                keyboard.padding(.top, Theme.s6)
+            }
             options.padding(.top, 20)
             Label("Everything stays on this Mac. No account, no tracking.", systemImage: "lock.fill")
                 .font(.system(size: 12)).foregroundStyle(.secondary)
@@ -98,6 +102,13 @@ final class KeyWatcher {
     /// The last complete shortcut.
     private(set) var fired: KeyCombo?
     @ObservationIgnored private var monitor: Any?
+
+    init(holding combo: KeyCombo? = nil) {
+        guard let combo else { return }
+        modifiers = combo.modifiers
+        down = [combo.keyCode]
+        fired = combo
+    }
 
     func start(_ combos: [KeyCombo]) {
         guard monitor == nil else { return }

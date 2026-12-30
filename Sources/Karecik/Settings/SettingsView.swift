@@ -4,7 +4,9 @@ struct SettingsSidebar: View {
     @Bindable var model: SettingsModel
     var body: some View {
         List(selection: Binding<SettingsTab?> { model.tab } set: { if let tab = $0 { model.tab = tab } }) {
-            ForEach(SettingsTab.allCases) { tab in Label(tab.title, systemImage: tab.symbol).tag(tab) }
+            ForEach(SettingsTab.allCases) { tab in 
+                Label { Text(tab.title) } icon: { Image(systemName: tab.symbol).foregroundStyle(.primary) }.tag(tab)
+             }
         }
         .listStyle(.sidebar)
         .tint(Theme.ember)
@@ -56,7 +58,8 @@ struct SettingNote: View {
     var text: LocalizedStringKey
     init(_ text: LocalizedStringKey) { self.text = text }
     var body: some View {
-        Text(text).font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+        Text(text).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 10)
     }
 }

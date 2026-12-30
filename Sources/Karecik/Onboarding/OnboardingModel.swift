@@ -13,10 +13,12 @@ final class OnboardingModel {
     let frozen: Double?
     let showsDemoCapture: Bool
     var didPractise = false
+    let keys: KeyWatcher
     @ObservationIgnored var close: () -> Void = {}
 
-    init(steps: [Step], step: Step, granted: Bool = false, frozen: Double? = nil, showsDemoCapture: Bool = false) {
+    init(steps: [Step], step: Step, granted: Bool = false, frozen: Double? = nil, showsDemoCapture: Bool = false, keys: KeyWatcher = KeyWatcher()) {
         self.steps = steps; self.step = step; self.granted = granted
+        self.keys = keys
         self.frozen = frozen; self.showsDemoCapture = showsDemoCapture
     }
 

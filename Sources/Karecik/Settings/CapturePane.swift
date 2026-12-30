@@ -69,13 +69,13 @@ private struct WindowBackgroundCard: View {
         case .transparent, .transparentShadow: Checkerboard()
         case .wallpaper:
             LinearGradient(colors: [Color(red: 0.56, green: 0.81, blue: 0.88), Color(red: 1, green: 0.85, blue: 0.7)], startPoint: .top, endPoint: .bottom)
-        case .solid: Color(white: scheme == .dark ? 0.42 : 0.72)
+        case .solid: Color(white: scheme == .dark ? 0.5 : 0.72)
         }
     }
 
     private var miniWindow: some View {
         RoundedRectangle(cornerRadius: 5, style: .continuous)
-            .fill(scheme == .dark ? Color(white: 0.2) : .white)
+            .fill(scheme == .dark ? Color(white: 0.16) : .white)
             .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(.primary.opacity(0.14), lineWidth: 0.5))
             .overlay(alignment: .topLeading) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -101,6 +101,6 @@ private struct Checkerboard: View {
                 }
             }
         }
-        .background(scheme == .dark ? Color(white: 0.24) : .white)
+        .background(scheme == .dark ? Color(white: 0.36) : .white)
     }
 }

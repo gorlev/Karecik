@@ -2,9 +2,11 @@ import AppKit
 import Observation
 
 /// The little frame in the menu bar. A click opens the menu, or stops a running recording.
-final class StatusItem: NSObject, NSMenuDelegate {
+final class StatusItem: NSObject {
     static let shared = StatusItem()
     private var item: NSStatusItem?
+    /// Kept after closing: the chosen item is its own target and may fire a moment later.
+    private var openMenu: NSMenu?
     private var clock: Timer?
     private var recordingStart: Date?
     private var blinkTask: Task<Void, Never>?
@@ -99,8 +101,9 @@ final class StatusItem: NSObject, NSMenuDelegate {
             return
         }
         let menu = NSMenu()
-        menu.delegate = self
+        menu.autoenablesItems = false
         fill(menu)
+        openMenu = menu
         // Assigned only while open, so the next click reaches `clicked` again.
         item?.menu = menu
         item?.button?.performClick(nil)

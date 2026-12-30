@@ -55,9 +55,11 @@ struct PrivacyPane: View {
     private func permission(_ title: LocalizedStringKey, detail: LocalizedStringKey, allowed: Bool, pane: Permissions.Pane) -> some View {
         LabeledContent {
             HStack(spacing: Theme.s3) {
-                Label(allowed ? "Allowed" : "Not allowed", systemImage: allowed ? "checkmark.circle.fill" : "circle.dashed")
-                    .foregroundStyle(allowed ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary), .secondary)
-                    .labelStyle(.titleAndIcon)
+                HStack(spacing: Theme.s1) {
+                    Image(systemName: allowed ? "checkmark.circle.fill" : "circle.dashed")
+                        .foregroundStyle(allowed ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
+                    Text(allowed ? "Allowed" : "Not allowed").foregroundStyle(.secondary)
+                }
                 Button(allowed ? "Change…" : "Allow…") {
                     if pane == .screenRecording, !allowed { Permissions.requestScreenRecording() }
                     Permissions.openSettings(pane)

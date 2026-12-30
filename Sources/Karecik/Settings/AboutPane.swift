@@ -18,7 +18,7 @@ struct AboutPane: View {
             HStack(spacing: Theme.s2) {
                 Link(destination: AppInfo.repository) { Text("Source on GitHub") }
                 Text(verbatim: "·").foregroundStyle(.tertiary)
-                Link(destination: AppInfo.repository.appending(path: "blob/main/LICENSE")) { Text("MIT License") }
+                Link(destination: AppInfo.repository.appending(path: "blob/main/LICENSE")) { Text("GNU GPL v3") }
             }
             .foregroundStyle(.primary).underline()
             .padding(.top, 20)
