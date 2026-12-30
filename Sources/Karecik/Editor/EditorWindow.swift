@@ -129,7 +129,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
     func finish() {
         switch AppSettings.shared.escapeAction {
         case .close: window?.performClose(nil)
-        case .copyAndClose: copyPicture(); window?.close()
+        case .copyAndClose: if copyPicture() { window?.close() }
         case .saveAndClose: if save() { window?.close() }
         }
     }
@@ -180,11 +180,14 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
 
     // MARK: Finished picture
 
-    func copyPicture() {
+    @discardableResult func copyPicture() -> Bool {
         model.canvas?.endTextEditing()
-        Exporter.copy(model.shot)
+        guard Exporter.copy(model.shot) else {
+            Toast.show(String(localized: "Could not copy"), symbol: "exclamationmark.triangle"); return false
+        }
         saved()
         Toast.show(String(localized: "Copied"), symbol: "checkmark")
+        return true
     }
 
     @discardableResult private func save() -> Bool {
@@ -198,7 +201,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
     }
 
     @objc func saveDocument(_ sender: Any?) { save() }
-    @objc func saveDocumentAs(_ sender: Any?) { model.canvas?.endTextEditing(); Exporter.saveAs(model.shot, from: window) }
+    @objc func saveDocumentAs(_ sender: Any?) { model.canvas?.endTextEditing(); Exporter.saveAs(model.shot, from: window) { [weak self] in self?.saved() } }
     @objc func printDocument(_ sender: Any?) { model.canvas?.endTextEditing(); Exporter.print(model.shot, from: window) }
 
     @objc func pinPicture(_ sender: Any?) {

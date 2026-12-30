@@ -128,7 +128,7 @@ final class LibraryController: NSObject, NSWindowDelegate {
             file: { [weak self] in self?.file($0) },
             thumbnail: { [store] in await store.loadThumbnail(for: $0) },
             capture: { [weak self] in
-                self?.window?.orderOut(nil)
+                self?.window?.close()
                 Coordinator.shared.run(.captureArea)
             })
     }
@@ -154,9 +154,10 @@ final class LibraryController: NSObject, NSWindowDelegate {
         Task {
             var texts: [String] = []
             for item in items {
-                if let text = item.text {
+                // The stored text is that of the original picture, before anything was hidden.
+                if item.edited == nil, let text = item.text {
                     texts.append(text)
-                } else if let shot = store.shot(for: item), let text = await LibraryStore.readText(shot.base) {
+                } else if let shot = store.shot(for: item), let image = await shot.legible(), let text = await LibraryStore.readText(image) {
                     texts.append(text)
                 }
             }

@@ -24,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         StatusItem.shared.install()
         HotkeyCenter.shared.reload()
         LibraryStore.shared.prune()
+        TemporaryFiles.sweep()
         if !AppSettings.shared.didOnboard { OnboardingController.show() }
     }
     func application(_ application: NSApplication, open urls: [URL]) { urls.forEach(Coordinator.shared.handle) }
