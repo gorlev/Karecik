@@ -9,19 +9,22 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Every language is complete
         run: tools/check-site.mjs
       - run: tools/build-site.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+  # On its own, so a failed deploy can run again without uploading the files twice.
   deploy:
-    needs: check
+    needs: build
     # Skipped for pull requests, and until Pages is turned on in the repository settings.
     if: github.event_name != 'pull_request' && github.event.repository.has_pages
     permissions:
-      contents: read
       pages: write
       id-token: write
     concurrency:
@@ -32,11 +35,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
-      - run: tools/build-site.mjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/site
       - id: deployment
         uses: actions/deploy-pages@v4
