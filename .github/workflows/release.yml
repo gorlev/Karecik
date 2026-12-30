@@ -9,6 +9,8 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
+      - name: Release notes from the changelog
+        run: tools/release-notes.sh "$GITHUB_REF_NAME" > notes.md
       - run: swift test
       - name: Package
         run: |
@@ -17,4 +19,4 @@ jobs:
       - name: Publish draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Karecik-*.dmg dist/checksums.txt --draft --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/Karecik-*.dmg dist/checksums.txt --draft --title "Karecik ${GITHUB_REF_NAME#v}" --notes-file notes.md

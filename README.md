@@ -113,7 +113,7 @@ Others: `capture/screen`, `capture/window`, `capture/active-window`, `capture/sc
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The app speaks English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Japanese, Korean, and Simplified Chinese. Corrections from native speakers are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), and the [changelog](CHANGELOG.md). The app speaks English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Japanese, Korean, and Simplified Chinese. Corrections from native speakers are welcome.
 
 ## License
 

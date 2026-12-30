@@ -26,3 +26,14 @@ ONLY=editor .build/debug/Karecik --snapshot build/shots
 - User-facing strings are literals in `Text("…")` or `String(localized: "…")`. English is the source, `Resources/<language>.lproj` holds the others (color names in `Colors.strings`). `tools/check-strings.sh` finds missing and unused entries. A new language also goes into `CFBundleLocalizations` in `Info.plist.in`.
 - Colors, spacing, and motion come from `Theme`. One accent. Respect Reduce Motion. Every icon button has `.help` and an accessibility label.
 - Comments say why, not what. No dead code.
+
+## Versions and releases
+
+`VERSION` holds the version. Fixes raise the last number (1.0.1), new features the middle one (1.1.0).
+
+1. With every change a user would notice, add a line under *Unreleased* in `CHANGELOG.md`, in *Added*, *Changed*, or *Fixed*.
+2. To release, rename *Unreleased* to the new version with its date, start an empty *Unreleased*, update the links at the bottom, and update `VERSION`.
+3. Push the tag, for example `v1.0.1`. The release job tests, builds `Karecik-AppleSilicon.dmg` and `Karecik-Intel.dmg`, and drafts a release with the notes from the changelog.
+4. Try the disk images from the draft, then publish it.
+
+`tools/make_dmg.sh` builds the same two disk images locally.
