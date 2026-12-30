@@ -21,6 +21,8 @@ final class ScreenRecorder {
     @ObservationIgnored private var preparation: Task<Void, Never>?
     @ObservationIgnored private var session: Session?
     @ObservationIgnored private var clockTick: Timer?
+    /// The stream or the encoder gave up while the recording was still being set up.
+    @ObservationIgnored private var failedEarly = false
     @ObservationIgnored private var saving: Task<Void, Never>?
 
     /// Everything that exists only while recording.
@@ -33,6 +35,8 @@ final class ScreenRecorder {
         var panel: ControlPanel
         var overlays: [NSWindow]
         var quitObserver: NSObjectProtocol?
+        /// Keeps the display on and the app at full speed.
+        var activity: NSObjectProtocol
     }
 
     init() {}
@@ -81,6 +85,7 @@ final class ScreenRecorder {
     }
 
     private func start(_ area: ScreenArea, _ options: RecordOptions) async throws {
+        failedEarly = false
         let folder = try RecordingFiles.makeWorkFolder()
         var overlays: [NSWindow] = [AreaFrameWindow(area)]
         if options.clicks { overlays.append(ClickRings(over: area)) }
@@ -96,7 +101,7 @@ final class ScreenRecorder {
                 framesPerSecond: isGIF ? min(30, options.framesPerSecond) : options.framesPerSecond,
                 systemAudio: options.usesSystemAudio, microphone: options.usesMicrophone))
             writer = movie
-            let stopEarly: @Sendable () -> Void = { [weak self] in Task { @MainActor in self?.stop() } }
+            let stopEarly: @Sendable () -> Void = { [weak self] in Task { @MainActor in self?.stopEarly() } }
             movie.onFailure = { _ in stopEarly() }
             let engine = CaptureEngine(writer: movie, onInterruption: stopEarly)
             let hidden = ([panel] + overlays.filter { !($0 is ClickRings) }).map { CGWindowID($0.windowNumber) }
@@ -105,7 +110,8 @@ final class ScreenRecorder {
                 await engine.stop()
                 throw CancellationError()
             }
-            session = Session(writer: movie, engine: engine, folder: folder, isGIF: isGIF, screen: area.screen, panel: panel, overlays: overlays)
+            let activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleDisplaySleepDisabled], reason: "Screen recording")
+            session = Session(writer: movie, engine: engine, folder: folder, isGIF: isGIF, screen: area.screen, panel: panel, overlays: overlays, activity: activity)
         } catch {
             writer?.cancel()
             panel.close()
@@ -122,6 +128,11 @@ final class ScreenRecorder {
         clockTick = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
+        if failedEarly { stop() }
+    }
+
+    private func stopEarly() {
+        if session == nil { failedEarly = true } else { stop() }
     }
 
     private func tick() {
@@ -139,13 +150,17 @@ final class ScreenRecorder {
         isPaused.toggle()
     }
 
-    /// Stops without keeping anything.
+    /// Stops and moves the movie to the Trash.
     func discard() {
         guard let session = beginClosing() else { return }
         session.panel.close()
-        Task {
+        let end = MovieWriter.now
+        saving = Task {
+            defer { saving = nil }
             await session.engine.stop()
-            session.writer.cancel()
+            if let movie = try? await session.writer.finish(at: end) {
+                try? RecordingFiles.trash(movie, template: AppSettings.shared.filenameTemplate)
+            }
             try? FileManager.default.removeItem(at: session.folder)
             reset()
             Toast.show(String(localized: "Recording discarded"), symbol: "trash")
@@ -157,13 +172,21 @@ final class ScreenRecorder {
         let end = MovieWriter.now
         saving = Task {
             defer { saving = nil }
+            var recorded: URL?
             do {
                 await session.engine.stop()
                 let movie = try await session.writer.finish(at: end)
+                recorded = movie
                 // Two tracks are still a good recording, so a failed mix is not an error.
                 try? await AudioMixdown.apply(to: movie)
-                let report: @Sendable (Double) -> Void = { value in Task { @MainActor in self.savingProgress = value } }
-                let made = try await RecordingFiles.export(movie, isGIF: session.isGIF, range: nil, progress: session.isGIF ? report : nil)
+                let report: @Sendable (Double) -> Void = { value in Task { @MainActor in if self.isSaving { self.savingProgress = value } } }
+                var made: URL
+                do {
+                    made = try await RecordingFiles.export(movie, isGIF: session.isGIF, range: nil, progress: session.isGIF ? report : nil)
+                } catch where session.isGIF {
+                    made = try await RecordingFiles.export(movie, isGIF: false, range: nil)
+                    Toast.show(String(localized: "Could not make a GIF, saved as a video"), detail: error.localizedDescription, symbol: "exclamationmark.triangle")
+                }
                 let settings = AppSettings.shared
                 let file = try RecordingFiles.deliver(made, to: settings.saveFolder, template: settings.filenameTemplate)
                 session.panel.close()
@@ -172,8 +195,11 @@ final class ScreenRecorder {
             } catch {
                 session.panel.close()
                 reset()
-                try? FileManager.default.removeItem(at: session.folder)
                 self.report(error)
+                // A finished movie that found no place to go is shown where it is, not thrown away.
+                if let recorded, FileManager.default.fileExists(atPath: recorded.path) {
+                    NSWorkspace.shared.activateFileViewerSelecting([recorded])
+                } else { try? FileManager.default.removeItem(at: session.folder) }
             }
         }
     }
@@ -189,6 +215,7 @@ final class ScreenRecorder {
         clockTick?.invalidate()
         clockTick = nil
         session.overlays.forEach { $0.close() }
+        ProcessInfo.processInfo.endActivity(session.activity)
         if let observer = session.quitObserver { NotificationCenter.default.removeObserver(observer) }
         return session
     }
