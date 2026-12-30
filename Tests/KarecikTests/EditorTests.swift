@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 import KarecikKit
 import Testing
 @testable import Karecik
@@ -15,5 +16,19 @@ struct EditorTests {
         }
         #expect(areas.count == 4)
         #expect(areas.allSatisfy { $0.height < 60 && $0.width < 340 })
+    }
+
+    @Test func undoDuringADragKeepsTheHistory() {
+        let model = EditorModel(shot: SampleShot.make(), styles: ToolStyles(store: UserDefaults(suiteName: "editor-tests")!))
+        let start = model.shot.annotations.count
+        model.edit("Add") { $0.annotations.append(Annotation(kind: .arrow, points: [.zero, CGPoint(x: 9, y: 9)])) }
+        model.begin()
+        model.undo()
+        model.cancel()
+        #expect(model.shot.annotations.count == start + 1)
+        model.undo()
+        #expect(model.shot.annotations.count == start)
+        model.redo()
+        #expect(model.shot.annotations.count == start + 1)
     }
 }
