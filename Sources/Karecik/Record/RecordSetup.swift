@@ -18,7 +18,7 @@ final class RecordSetup {
     private let options: RecordOptions
     private let state: State
     private var frame: AreaFrameWindow?
-    private var panel: FloatingPanel?
+    private var panel: ControlPanel?
 
     init(area: ScreenArea, options: RecordOptions) {
         chosen = area
@@ -61,7 +61,7 @@ final class RecordSetup {
     private func showBar(_ send: @escaping (Event) -> Void) {
         panel?.close()
         let area = state.area, state = state, options = options
-        panel = FloatingPanel(place: { area.panelFrame($0, order: [.below, .above]) }) {
+        panel = ControlPanel(place: { area.panelFrame($0, order: [.below, .above]) }) {
             RecordBarHost(options: options, state: state,
                           onWholeDisplay: { send(.wholeDisplay) }, onMicrophone: { send(.microphone) },
                           onCancel: { send(.cancel) }, onRecord: { send(.record) })
@@ -80,7 +80,7 @@ final class RecordSetup {
         panel?.close()
         let area = state.area, state = state
         let (ticks, input) = AsyncStream.makeStream(of: Bool.self)
-        panel = FloatingPanel(cornerRadius: 64, place: { size in
+        panel = ControlPanel(cornerRadius: 64, place: { size in
             CGRect(x: (area.appKitRect.midX - size.width / 2).rounded(), y: (area.appKitRect.midY - size.height / 2).rounded(), width: size.width, height: size.height)
         }) { CountdownHost(state: state) { input.yield(false) } }
         panel?.present()

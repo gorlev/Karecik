@@ -84,15 +84,8 @@ final class StatusItem: NSObject {
     }
 
     private func showElapsed() {
-        guard let recordingStart else { return }
-        item?.button?.title = " " + Self.elapsed(Date().timeIntervalSince(recordingStart))
-    }
-
-    /// 0:07, 12:40, 1:02:03
-    static func elapsed(_ seconds: TimeInterval) -> String {
-        let s = Int(seconds.rounded())
-        let tail = String(format: "%02d", s % 60)
-        return s < 3600 ? "\(s / 60):\(tail)" : "\(s / 3600):\(String(format: "%02d", s / 60 % 60)):\(tail)"
+        guard recordingStart != nil else { return }
+        item?.button?.title = " " + ScreenRecorder.clock(ScreenRecorder.shared.elapsed)
     }
 
     @objc private func clicked() {

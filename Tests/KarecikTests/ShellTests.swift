@@ -29,8 +29,8 @@ import Testing
     }
 
     @Test func elapsedTime() {
-        #expect(StatusItem.elapsed(7) == "0:07")
-        #expect(StatusItem.elapsed(760) == "12:40")
-        #expect(StatusItem.elapsed(3723) == "1:02:03")
+        #expect(ScreenRecorder.clock(7) == "0:07")
+        #expect(ScreenRecorder.clock(760) == "12:40")
+        #expect(ScreenRecorder.clock(3723) == "1:02:03")
     }
 }

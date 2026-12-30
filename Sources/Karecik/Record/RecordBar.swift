@@ -140,7 +140,7 @@ struct RecordingPill: View {
                     }
                 }
                 .buttonStyle(PanelButtonStyle(isProminent: true))
-                .help(Text("Stop and save"))
+                .help([String(localized: "Stop and save"), AppSettings.shared.hotkey(for: .recordScreen)?.label].compactMap { $0 }.joined(separator: "  "))
             }
         }
         .frame(height: 28)

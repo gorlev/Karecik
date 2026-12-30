@@ -103,7 +103,7 @@ final class ResultCardModel {
 /// Shows the card in the corner of the screen that was recorded. One at a time.
 final class ResultCardController {
     private static var current: ResultCardController?
-    private let panel: FloatingPanel
+    private let panel: ControlPanel
     private let model: ResultCardModel
     private var leaving: Task<Void, Never>?
 
@@ -115,7 +115,7 @@ final class ResultCardController {
     private init(_ model: ResultCardModel, on screen: NSScreen?) {
         self.model = model
         let visible = (screen ?? NSScreen.main)?.visibleFrame ?? .zero
-        panel = FloatingPanel(place: { size in
+        panel = ControlPanel(place: { size in
             CGRect(x: visible.maxX - size.width - 20, y: visible.minY + 20, width: size.width, height: size.height)
         }) { ResultCard(model: model) }
         model.onClose = { [weak self] in self?.close() }

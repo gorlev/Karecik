@@ -29,7 +29,7 @@ final class ScreenRecorder {
         var folder: URL
         var isGIF: Bool
         var screen: NSScreen?
-        var panel: FloatingPanel
+        var panel: ControlPanel
         var overlays: [NSWindow]
         var quitObserver: NSObjectProtocol?
     }
@@ -83,7 +83,7 @@ final class ScreenRecorder {
         let folder = try RecordingFiles.makeWorkFolder()
         var overlays: [NSWindow] = [AreaFrameWindow(area)]
         if options.clicks { overlays.append(ClickRings(over: area)) }
-        let panel = FloatingPanel(place: { area.panelFrame($0, order: [.below, .above, .right, .left]) }) { RecordingPill(recorder: self) }
+        let panel = ControlPanel(place: { area.panelFrame($0, order: [.below, .above, .right, .left]) }) { RecordingPill(recorder: self) }
         // On screen before the stream starts: only visible windows can be left out of it.
         panel.orderFrontRegardless()
 

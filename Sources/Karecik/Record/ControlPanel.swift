@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Small floating control that takes keys without activating Karecik, so the app being captured
 /// stays in front. It sizes itself to its content.
-final class FloatingPanel: NSPanel {
+final class ControlPanel: NSPanel {
     /// Room for the shadow around the visible surface.
     static let margin: CGFloat = 28
     private var place: (CGSize) -> CGRect = { CGRect(origin: .zero, size: $0) }

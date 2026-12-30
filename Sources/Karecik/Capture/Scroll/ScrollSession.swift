@@ -6,7 +6,7 @@ final class ScrollSession {
     private let area: ScreenArea
     private let model = ScrollPanelModel()
     private var stitcher: Stitcher
-    private var panel: FloatingPanel?
+    private var panel: ControlPanel?
     private var frame: AreaFrameWindow?
     private var worker: Task<Void, Never>?
     private var accessCheck: Task<Void, Never>?
@@ -27,7 +27,7 @@ final class ScrollSession {
         model.send = { input.yield($0) }
         let area = area
         frame = AreaFrameWindow(area)
-        panel = FloatingPanel(place: { area.panelFrame($0, order: [.right, .left, .below, .above]) }) { ScrollPanel(model: model) }
+        panel = ControlPanel(place: { area.panelFrame($0, order: [.right, .left, .below, .above]) }) { ScrollPanel(model: model) }
         panel?.present()
         defer { close() }
 
