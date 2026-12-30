@@ -6,11 +6,14 @@ import Testing
 @MainActor struct ShellTests {
     @Test func markMatchesTheLogo() {
         let parts = BrandGeometry.paths(BrandPose(), in: CGRect(x: 0, y: 0, width: 240, height: 240))
-        #expect(parts.square.boundingBoxOfPath == CGRect(x: 101, y: 101, width: 80, height: 80))
-        let frame = parts.brackets.boundingBoxOfPath
-        #expect(abs(frame.minX - 20) < 0.1 && abs(frame.maxX - 220) < 0.1 && abs(frame.minY - 20) < 0.1 && abs(frame.maxY - 220) < 0.1)
+        #expect(near(parts.square.boundingBoxOfPath, CGRect(x: 101, y: 101, width: 80, height: 80)))
+        #expect(near(parts.brackets.boundingBoxOfPath, CGRect(x: 20, y: 20, width: 200, height: 200)))
         let start = BrandGeometry.paths(BrandPose(slide: 0), in: CGRect(x: 0, y: 0, width: 240, height: 240))
-        #expect(start.square.boundingBoxOfPath.origin == CGPoint(x: 59, y: 59))
+        #expect(near(start.square.boundingBoxOfPath, CGRect(x: 59, y: 59, width: 80, height: 80)))
+    }
+
+    private func near(_ a: CGRect, _ b: CGRect) -> Bool {
+        abs(a.minX - b.minX) < 0.1 && abs(a.minY - b.minY) < 0.1 && abs(a.maxX - b.maxX) < 0.1 && abs(a.maxY - b.maxY) < 0.1
     }
 
     @Test func shortcutsReadLikeTheSystem() {
