@@ -8,3 +8,5 @@ Thanks for helping. Small, focused pull requests are easiest to review.
 4. Logic belongs in `KarecikKit` with a test.
 
 Translations live in `Resources/<language>.lproj/Localizable.strings`.
+
+By contributing, you agree that your work is published under the [GNU GPL v3](LICENSE).
