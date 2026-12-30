@@ -1,0 +1,21 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: ./build.sh --universal
+      - name: Package
+        run: |
+          ditto -c -k --keepParent dist/Karecik.app dist/Karecik.zip
+          (cd dist && shasum -a 256 Karecik.zip > Karecik.zip.sha256)
+      - name: Publish draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Karecik.zip dist/Karecik.zip.sha256 --draft --generate-notes

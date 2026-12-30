@@ -1,0 +1,7 @@
+name: Idea
+description: Suggest an improvement
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: What are you trying to do, description: "The task, and where Karecik gets in the way today." }
+    validations: { required: true }

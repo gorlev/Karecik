@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Karecik">
+<style>
+.c{fill:#F4F5F7;animation:snap 6s cubic-bezier(.3,1.5,.5,1) infinite}
+.s{fill:#FF4F1F;animation:find 6s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes snap{0%,44%,62%,100%{transform:none}50%{transform:translate(var(--x),var(--y))}}
+@keyframes find{0%,8%{transform:translate(-42.0px,-42.0px)}18%,22%{transform:translate(0,-42.0px)}32%,88%{transform:none}98%,100%{transform:translate(-42.0px,-42.0px)}}
+@media (prefers-reduced-motion:reduce){.c,.s{animation:none}}
+</style>
+<g class="c" style="--x:26px;--y:26px"><path d="M20.0 91.0V70.0A50 50 0 0 1 70.0 20.0H91.0A13.0 13.0 0 0 1 91.0 46.0H70.0A24 24 0 0 0 46.0 70.0V91.0A13.0 13.0 0 0 1 20.0 91.0Z" transform=""/></g><g class="c" style="--x:-26px;--y:26px"><path d="M20.0 91.0V70.0A50 50 0 0 1 70.0 20.0H91.0A13.0 13.0 0 0 1 91.0 46.0H70.0A24 24 0 0 0 46.0 70.0V91.0A13.0 13.0 0 0 1 20.0 91.0Z" transform="translate(240 0) scale(-1 1)"/></g><g class="c" style="--x:26px;--y:-26px"><path d="M20.0 91.0V70.0A50 50 0 0 1 70.0 20.0H91.0A13.0 13.0 0 0 1 91.0 46.0H70.0A24 24 0 0 0 46.0 70.0V91.0A13.0 13.0 0 0 1 20.0 91.0Z" transform="translate(0 240) scale(1 -1)"/></g><g class="c" style="--x:-26px;--y:-26px"><path d="M20.0 91.0V70.0A50 50 0 0 1 70.0 20.0H91.0A13.0 13.0 0 0 1 91.0 46.0H70.0A24 24 0 0 0 46.0 70.0V91.0A13.0 13.0 0 0 1 20.0 91.0Z" transform="translate(240 240) scale(-1 -1)"/></g>
+<rect class="s" x="101.0" y="101.0" width="80" height="80" rx="11"/>
+</svg>
