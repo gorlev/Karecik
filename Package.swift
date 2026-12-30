@@ -13,6 +13,7 @@ let package = Package(
             swiftSettings: [.defaultIsolation(MainActor.self)]
         ),
         .testTarget(name: "KarecikKitTests", dependencies: ["KarecikKit"]),
+        .testTarget(name: "KarecikTests", dependencies: ["Karecik", "KarecikKit"]),
     ],
     swiftLanguageModes: [.v5]
 )
