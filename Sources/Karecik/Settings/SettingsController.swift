@@ -94,6 +94,9 @@ final class SettingsController {
         window.makeKeyAndOrderFront(nil)
     }
 
+    /// Panes check permissions while they exist, so a closed window must go away.
+    fileprivate static func closed() { window = nil }
+
     private static func make() -> NSWindow {
         let split = NSSplitViewController()
         let sidebar = NSSplitViewItem(sidebarWithViewController: NSHostingController(rootView: SettingsSidebar(model: model)))
@@ -123,6 +126,10 @@ final class SettingsController {
 /// Escape closes it, like other settings windows.
 private final class SettingsWindow: NSWindow {
     override func cancelOperation(_ sender: Any?) { performClose(sender) }
+    override func close() {
+        super.close()
+        SettingsController.closed()
+    }
 }
 
 private struct SettingsContent: View {
