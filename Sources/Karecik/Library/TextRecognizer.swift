@@ -46,14 +46,19 @@ enum TextRecognizer {
 
     /// An empty language list lets the system detect the language.
     static func recognize(_ image: CGImage, languages: [String]) async throws -> RecognizedText {
-        try await Task.detached(priority: .userInitiated) { try read(image, languages: languages) }.value
+        try await withCheckedThrowingContinuation { done in
+            queue.async { done.resume(with: Result { try read(image, languages: languages) }) }
+        }
     }
+
+    /// Vision blocks its thread while its own tasks run. On a thread that Swift tasks share,
+    /// a few reads at once would leave none for those tasks, and nothing would ever finish.
+    nonisolated private static let queue = DispatchQueue(label: "karecik.text", qos: .userInitiated)
 
     nonisolated private static func read(_ image: CGImage, languages: [String]) throws -> RecognizedText {
         var lines: [RecognizedText.Line] = []
         var codes: [String] = []
         for tile in Tiles.split(width: image.width, height: image.height) {
-            try Task.checkCancellation()
             guard let part = tile.rect.height == CGFloat(image.height) ? image : image.cropping(to: tile.rect) else { continue }
 
             let text = VNRecognizeTextRequest()
