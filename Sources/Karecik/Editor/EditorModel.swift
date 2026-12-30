@@ -105,11 +105,12 @@ final class EditorModel {
     var undoName: String? { _ = historyVersion; return history.undoName }
     var redoName: String? { _ = historyVersion; return history.redoName }
 
-    func undo() { restore(history.undo(from: shot)) }
-    func redo() { restore(history.redo(from: shot)) }
+    // Not during a drag: the step would leave the history without being shown.
+    func undo() { if !isGesture { restore(history.undo(from: shot)) } }
+    func redo() { if !isGesture { restore(history.redo(from: shot)) } }
 
     private func restore(_ value: Shot?) {
-        guard let value, gestureStart == nil else { return }
+        guard let value else { return }
         historyVersion += 1
         shot = value
         setMarquee(nil)

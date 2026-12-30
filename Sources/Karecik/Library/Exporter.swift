@@ -18,13 +18,13 @@ enum Exporter {
 
     static func loadImage(_ url: URL) -> (image: CGImage, scale: CGFloat)? { ImageCoding.load(url) }
 
-    static func copy(_ shot: Shot, to pasteboard: NSPasteboard = .general) {
-        guard let picture = rendered(shot) else { return }
+    @discardableResult static func copy(_ shot: Shot, to pasteboard: NSPasteboard = .general) -> Bool {
+        guard let picture = rendered(shot) else { return false }
         let item = NSPasteboardItem()
         if let png = ImageCoding.data(picture.image, type: .png, dpi: picture.dpi) { item.setData(png, forType: .png) }
         if let tiff = ImageCoding.data(picture.image, type: .tiff, dpi: picture.dpi) { item.setData(tiff, forType: .tiff) }
         pasteboard.clearContents()
-        pasteboard.writeObjects([item])
+        return pasteboard.writeObjects([item])
     }
 
     /// Encoded with the user's format. `ext` is the file extension.
@@ -89,7 +89,7 @@ enum Exporter {
         return nil
     }
 
-    static func saveAs(_ shot: Shot, from window: NSWindow?) {
+    static func saveAs(_ shot: Shot, from window: NSWindow?, onSave: @escaping () -> Void = {}) {
         let settings = AppSettings.shared
         let picker = FormatPicker(initial: settings.imageFormat)
         let panel = NSSavePanel()
@@ -99,7 +99,7 @@ enum Exporter {
         picker.attach(to: panel)
         present(panel, from: window) {
             guard let url = panel.url, let file = file(shot, as: picker.format) else { return }
-            do { try file.data.write(to: url, options: .atomic) }
+            do { try file.data.write(to: url, options: .atomic); onSave() }
             catch { Toast.show(String(localized: "Could not save"), detail: error.localizedDescription, symbol: "exclamationmark.triangle") }
         }
     }

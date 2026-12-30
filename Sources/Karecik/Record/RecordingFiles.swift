@@ -19,6 +19,12 @@ nonisolated enum RecordingFiles {
         }
     }
 
+    /// Discarding is one click, so it can be taken back from the Trash.
+    static func trash(_ movie: URL, template: String, date: Date = Date()) throws {
+        let named = try move(movie, to: movie.deletingLastPathComponent().appendingPathComponent("Discarded"), template: template, date: date)
+        try FileManager.default.trashItem(at: named, resultingItemURL: nil)
+    }
+
     private static func move(_ file: URL, to folder: URL, template: String, date: Date) throws -> URL {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let name = name(template, date: date)

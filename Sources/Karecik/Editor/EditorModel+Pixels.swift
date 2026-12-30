@@ -43,11 +43,12 @@ extension EditorModel {
 
     /// Copies the text inside the marquee, or of the whole visible picture.
     func copyText() {
-        guard !busy, let image = ImageOps.crop(shot.base, to: marquee ?? shot.frame) else { return }
+        guard !busy else { return }
         busy = true
+        let shot = shot, area = marquee
         Task {
             defer { busy = false }
-            guard let result = try? await TextRecognizer.recognize(image) else {
+            guard let image = await shot.legible(in: area), let result = try? await TextRecognizer.recognize(image) else {
                 Toast.show(String(localized: "Could not read the text"), symbol: "exclamationmark.triangle"); return
             }
             let text = result.string(keepLineBreaks: AppSettings.shared.ocrKeepLineBreaks)
@@ -93,6 +94,17 @@ extension EditorModel {
             }
             Toast.show(covers.count == 1 ? String(localized: "1 item hidden") : String(localized: "\(covers.count) items hidden"), symbol: "eye.slash")
         }
+    }
+}
+
+extension Shot {
+    /// The visible picture for reading text: without decoration, but with everything hidden that was redacted.
+    nonisolated func legible(in area: CGRect? = nil) async -> CGImage? {
+        var plain = self
+        plain.annotations.removeAll { $0.kind != .redact }
+        plain.backdrop = nil
+        if let area { plain.crop = area }
+        return await Task.detached { [plain] in ShotRenderer.export(plain) }.value
     }
 }
 

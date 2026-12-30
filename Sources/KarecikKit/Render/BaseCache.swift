@@ -3,8 +3,8 @@ import Foundation
 
 /// Results that are expensive to compute and depend on one image, kept while it is in use.
 ///
-/// Entries are found by the identity of the image. Each entry also holds that image, so its
-/// address cannot be reused by another one while the entry lives.
+/// Entries are found by the identity of the image. They do not keep the image alive, which can take
+/// a hundred megabytes: an entry whose image is gone no longer counts, even if its address is reused.
 final class ImageCache<Value>: @unchecked Sendable {
     private final class Key: NSObject {
         let address: UnsafeMutableRawPointer, detail: AnyHashable
@@ -15,14 +15,14 @@ final class ImageCache<Value>: @unchecked Sendable {
             return o.address == address && o.detail == detail
         }
     }
-    private final class Entry { let image: CGImage, value: Value; init(_ image: CGImage, _ value: Value) { self.image = image; self.value = value } }
+    private final class Entry { weak var image: CGImage?; let value: Value; init(_ image: CGImage, _ value: Value) { self.image = image; self.value = value } }
     private let store = NSCache<Key, Entry>()
 
     init(limit: Int) { store.countLimit = limit }
 
     func value(for image: CGImage, _ detail: AnyHashable, make: () -> Value) -> Value {
         let key = Key(image, detail)
-        if let hit = store.object(forKey: key) { return hit.value }
+        if let hit = store.object(forKey: key), hit.image === image { return hit.value }
         let value = make()
         store.setObject(Entry(image, value), forKey: key)
         return value

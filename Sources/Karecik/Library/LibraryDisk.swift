@@ -52,7 +52,8 @@ nonisolated struct LibraryDisk: Sendable {
     }
 
     func write(_ shot: Shot, id: UUID, includingBase: Bool) throws {
-        guard FileManager.default.fileExists(atPath: folder(id).path) else { return }
+        // Removed by someone else, for example in Finder. Saying nothing would lose the edits.
+        guard FileManager.default.fileExists(atPath: folder(id).path) else { throw CocoaError(.fileNoSuchFile) }
         if includingBase {
             try png(shot.base, dpi: 72 * shot.scale).write(to: baseURL(id), options: .atomic)
         }

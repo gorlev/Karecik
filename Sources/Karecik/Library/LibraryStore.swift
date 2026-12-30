@@ -36,8 +36,10 @@ final class LibraryStore {
     /// Shots not on disk yet.
     @ObservationIgnored private var pending: [UUID: Shot] = [:]
     @ObservationIgnored private var revisions: [UUID: Int] = [:]
-    /// The base picture each item has on disk, to skip rewriting unchanged pixels.
-    @ObservationIgnored private var savedBases: [UUID: CGImage] = [:]
+    /// The base picture each item has on disk, to skip rewriting unchanged pixels. Weak: full-size
+    /// pictures must not stay in memory for as long as the app runs.
+    @ObservationIgnored private var savedBases: [UUID: WeakImage] = [:]
+    private struct WeakImage { weak var image: CGImage? }
     @ObservationIgnored private var readers: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private let thumbnails = NSCache<NSUUID, NSImage>()
     @ObservationIgnored private var indexing = false
@@ -47,6 +49,7 @@ final class LibraryStore {
         self.days = days
         self.read = read
         thumbnails.countLimit = 300
+        thumbnails.totalCostLimit = 128 << 20
         items = disk.items()
     }
 
@@ -68,20 +71,21 @@ final class LibraryStore {
                 Toast.show(String(localized: "Could not save to the library"), symbol: "exclamationmark.triangle")
                 return
             }
-            store.savedBases[item.id] = shot.base
+            store.savedBases[item.id] = WeakImage(image: shot.base)
             if store.revisions[item.id] == nil { store.pending[item.id] = nil }
         }
         index(item.id, shot.base)
         return item
     }
 
-    func update(_ item: LibraryItem, with shot: Shot) {
-        guard let current = self.item(item.id) else { return }
+    /// False when the item is no longer in the library, so nothing was kept.
+    @discardableResult func update(_ item: LibraryItem, with shot: Shot) -> Bool {
+        guard let current = self.item(item.id) else { return false }
         let revision = (revisions[item.id] ?? 0) + 1
         revisions[item.id] = revision
         pending[item.id] = shot
         // Without a remembered base the pixels are rewritten, which is always safe.
-        let newBase = savedBases[item.id] !== shot.base
+        let newBase = savedBases[item.id]?.image !== shot.base
         let resized = current.width != Int(shot.frame.width) || current.height != Int(shot.frame.height)
         let disk = disk
         write({ try disk.write(shot, id: item.id, includingBase: newBase) }) { store, saved in
@@ -92,7 +96,7 @@ final class LibraryStore {
             }
             store.pending[item.id] = nil
             store.revisions[item.id] = nil
-            store.savedBases[item.id] = shot.base
+            store.savedBases[item.id] = WeakImage(image: shot.base)
             store.thumbnails.removeObject(forKey: item.id as NSUUID)
             store.change(item.id) {
                 $0.edited = Date()
@@ -100,12 +104,13 @@ final class LibraryStore {
             }
             if newBase, current.text == nil { store.index(item.id, shot.base) }
         }
+        return true
     }
 
     func shot(for item: LibraryItem) -> Shot? {
         if let shot = pending[item.id] { return shot }
         let shot = disk.shot(item)
-        savedBases[item.id] = shot?.base
+        savedBases[item.id] = WeakImage(image: shot?.base)
         return shot
     }
 
@@ -128,7 +133,7 @@ final class LibraryStore {
 
     private func remember(_ image: CGImage, _ id: UUID) -> NSImage {
         let result = NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
-        thumbnails.setObject(result, forKey: id as NSUUID)
+        thumbnails.setObject(result, forKey: id as NSUUID, cost: image.bytesPerRow * image.height)
         return result
     }
 
@@ -173,6 +178,11 @@ final class LibraryStore {
     /// Waits until queued writes and text reading are done.
     func settle() async {
         while let task = readers.values.first { await task.value }
+        await finishWriting()
+    }
+
+    /// Waits until everything asked for so far is on disk.
+    func finishWriting() async {
         // Twice: finishing a write may queue the metadata that describes it.
         for _ in 0..<2 {
             await withCheckedContinuation { done in
@@ -189,6 +199,8 @@ final class LibraryStore {
             if let text { change(id) { $0.text = text } }
         }
     }
+
+    func contains(_ item: LibraryItem) -> Bool { self.item(item.id) != nil }
 
     private func item(_ id: UUID) -> LibraryItem? { items.first { $0.id == id } }
 

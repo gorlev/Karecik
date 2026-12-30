@@ -95,6 +95,8 @@ final class SettingsController {
         window.makeKeyAndOrderFront(nil)
     }
 
+    fileprivate static func closed() { window = nil }
+
     private static func make() -> NSWindow {
         let split = NSSplitViewController()
         let sidebar = NSSplitViewItem(sidebarWithViewController: NSHostingController(rootView: SettingsSidebar(model: model)))
@@ -122,6 +124,13 @@ final class SettingsController {
 /// Escape closes it, like other settings windows.
 private final class SettingsWindow: NSWindow {
     override func cancelOperation(_ sender: Any?) { performClose(sender) }
+    override func close() {
+        super.close()
+        // Closing alone does not make SwiftUI views disappear. Panes save fields, give shortcuts
+        // back, and stop checking permissions when they do.
+        contentViewController = nil
+        SettingsController.closed()
+    }
 }
 
 private struct SettingsContent: View {

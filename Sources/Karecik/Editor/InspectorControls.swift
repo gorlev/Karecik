@@ -48,6 +48,12 @@ final class ColorPanel: NSObject {
         self.change = change
         panel.orderFront(nil)
     }
+    /// The change belongs to an editor, which must not stay in memory for it.
+    func close() {
+        change = nil
+        if NSColorPanel.sharedColorPanelExists { NSColorPanel.shared.close() }
+    }
+
     @objc private func picked(_ panel: NSColorPanel) {
         guard let c = panel.color.usingColorSpace(.sRGB) else { return }
         change?(RGBA(c.redComponent, c.greenComponent, c.blueComponent))

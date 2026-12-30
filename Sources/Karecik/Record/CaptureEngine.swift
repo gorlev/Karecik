@@ -31,7 +31,7 @@ nonisolated final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegat
     }
 
     func start(_ setup: Setup) async throws {
-        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+        let content = try await Self.content(listing: setup.hiddenWindows)
         guard let display = content.displays.first(where: { $0.displayID == setup.displayID }) else { throw Failure.displayGone }
         let hidden = content.windows.filter { setup.hiddenWindows.contains($0.windowID) }
         let filter = SCContentFilter(display: display, excludingWindows: hidden)
@@ -69,6 +69,16 @@ nonisolated final class CaptureEngine: NSObject, SCStreamOutput, SCStreamDelegat
             await stop()
             throw error
         }
+    }
+
+    /// A window shown a moment ago may not be listed yet, and would then be in the recording.
+    private static func content(listing windows: Set<CGWindowID>) async throws -> SCShareableContent {
+        for _ in 0..<10 {
+            let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
+            if windows.isSubset(of: content.windows.map(\.windowID)) { return content }
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        return try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
     }
 
     /// Safe to call more than once, and after the stream ended by itself.

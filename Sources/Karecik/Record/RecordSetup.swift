@@ -93,6 +93,8 @@ final class RecordSetup {
         }
         defer { timer.cancel() }
         for await isFinished in ticks {
+            // Fading out would last into the recording.
+            panel?.animationBehavior = .none
             panel?.close()
             // One refresh, so the number is gone before the first frame.
             try? await Task.sleep(for: .milliseconds(60))
