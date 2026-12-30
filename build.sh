@@ -31,6 +31,8 @@ app="dist/$name.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin" "$app/Contents/MacOS/$name"
+# Debug symbols carry the paths of whoever built it.
+[[ $config == release ]] && strip -Sx "$app/Contents/MacOS/$name"
 sed -e "s/__VERSION__/$version/" -e "s/__BUILD__/$(date +%Y%m%d%H%M)/" Info.plist.in > "$app/Contents/Info.plist"
 if [[ ! -f Resources/Assets.car || -n "$(find Icon -newer Resources/Assets.car | head -1)" ]]; then tools/make_icon.sh; fi
 cp -XR Resources/ "$app/Contents/Resources/"

@@ -19,16 +19,24 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-FF4F1F" alt="GNU GPL v3"></a>
 </p>
 
+<p align="center"><img src="docs/images/demo.svg" width="860" alt="Karecik selects a window, marks it up, hides private details, and puts a backdrop behind it"></p>
+
+<p align="center">
+  <a href="https://github.com/gorlev/karecik/releases/latest/download/Karecik.dmg"><b>Download for macOS</b></a> &nbsp;·&nbsp;
+  <a href="https://gorlev.github.io/karecik/">Website</a> &nbsp;·&nbsp;
+  <a href="#build-it-yourself">Build it yourself</a>
+</p>
+
+A screenshot app can see everything you do. Karecik is open source, uses only Apple frameworks, and makes no network connections unless you set up upload to your own storage. [How that is enforced](SECURITY.md).
+
+## What it does
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.png">
     <img src="docs/images/editor-light.png" width="860" alt="The Karecik editor with an annotated screenshot">
   </picture>
 </p>
-
-A screenshot app can see everything you do. Karecik is open source, uses only Apple frameworks, and makes no network connections unless you set up upload to your own storage. [How that is enforced](SECURITY.md).
-
-## What it does
 
 | | |
 | :-: | :-: |
@@ -66,7 +74,13 @@ In the editor every tool has a letter: <kbd>A</kbd> arrow, <kbd>T</kbd> text, <k
 
 ## Install
 
-Build it yourself with Xcode 26 or later:
+1. Download [Karecik.dmg](https://github.com/gorlev/karecik/releases/latest/download/Karecik.dmg). One file for Apple silicon and Intel, macOS 14 or later.
+2. Drag Karecik into Applications and open it.
+3. macOS blocks the first launch, because the app is not notarized by Apple. Open System Settings > Privacy & Security, scroll down, and choose **Open Anyway**.
+
+### Build it yourself
+
+With Xcode 26 or later:
 
 ```bash
 git clone https://github.com/gorlev/karecik.git
@@ -74,7 +88,9 @@ cd karecik
 ./build.sh --open
 ```
 
-This installs Karecik to `~/Applications`. Packaged builds appear on the [releases page](https://github.com/gorlev/karecik/releases). They are not notarized by Apple, so macOS blocks the first launch until you allow it in System Settings > Privacy & Security.
+This installs Karecik to `~/Applications`.
+
+### Permissions
 
 macOS asks for these permissions when you first need them:
 
@@ -96,7 +112,7 @@ Others: `capture/screen`, `capture/window`, `capture/active-window`, `capture/sc
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The app speaks English and Turkish.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The app speaks English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Japanese, Korean, and Simplified Chinese. Corrections from native speakers are welcome.
 
 ## License
 

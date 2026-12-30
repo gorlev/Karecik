@@ -36,7 +36,7 @@ enum SampleShot {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Good morning, Deniz").font(.system(size: 24, weight: .bold))
+                            Text("Good morning, Melisa").font(.system(size: 24, weight: .bold))
                             Text("Apricots are three days ahead of last year.").font(.system(size: 13)).foregroundStyle(ink.opacity(0.6))
                         }
                         Spacer()
