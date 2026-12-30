@@ -50,7 +50,7 @@ struct RecordBar: View {
                 Button(action: onRecord) {
                     HStack(spacing: 6) {
                         Circle().fill(.white).frame(width: 8, height: 8)
-                        Text("Record").fixedSize()
+                        Text(String(localized: "record.button", defaultValue: "Record")).fixedSize()
                     }
                 }
                 .buttonStyle(PanelButtonStyle(isProminent: true))

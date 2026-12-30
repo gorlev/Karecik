@@ -118,7 +118,7 @@ final class CanvasOverlay: NSView {
             parts += [.swatch(info.average), .text(AppSettings.shared.colorFormat.notation(info.average))]
             if let text = info.text, let background = info.background {
                 let ratio = ColorContrast.ratio(text, on: background)
-                parts += [.sample(text: text, background: background), .text(String(format: "%.1f %@", ratio, ColorContrast.grade(ratio).rawValue))]
+                parts += [.sample(text: text, background: background), .text("\(ratio.formatted(.number.precision(.fractionLength(1)))) \(LocalizedName.grade(ColorContrast.grade(ratio)))")]
             }
         }
         let size = Plate.size(parts)

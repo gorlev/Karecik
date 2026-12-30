@@ -77,6 +77,8 @@ final class AppSettings {
 
     func hotkey(for action: AppAction) -> KeyCombo? { hotkeys[action.rawValue] }
 
+    static var standardFilenameTemplate: String { String(localized: "Karecik {date} at {time}") }
+
     static var defaultHotkeys: [String: KeyCombo] {
         Dictionary(uniqueKeysWithValues: AppAction.allCases.compactMap { a in a.defaultHotkey.map { (a.rawValue, $0) } })
     }
@@ -104,7 +106,7 @@ final class AppSettings {
         previewSeconds = value("previewSeconds", 8)
         saveFolder = store.string(forKey: "saveFolder").map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0].appendingPathComponent("Karecik")
-        filenameTemplate = value("filenameTemplate", "Karecik {date} at {time}")
+        filenameTemplate = value("filenameTemplate", Self.standardFilenameTemplate)
         imageFormat = choice("imageFormat", .png)
         jpegQuality = value("jpegQuality", 0.85)
         downscaleTo1x = value("downscaleTo1x", false)

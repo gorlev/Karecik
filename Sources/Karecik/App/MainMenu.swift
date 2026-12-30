@@ -37,7 +37,7 @@ enum MainMenu {
     private static func window() -> NSMenu {
         let menu = NSMenu(String(localized: "Window"), items: [
             system(String(localized: "Minimize"), #selector(NSWindow.performMiniaturize(_:)), "m"),
-            system(String(localized: "Zoom"), #selector(NSWindow.performZoom(_:))),
+            system(String(localized: "menu.windowZoom", defaultValue: "Zoom"), #selector(NSWindow.performZoom(_:))),
             nil,
             system(String(localized: "Bring All to Front"), #selector(NSApplication.arrangeInFront(_:))),
         ])

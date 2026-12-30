@@ -133,7 +133,7 @@ final class PinController: NSObject {
         let frame = PinGeometry.resized(panel.frame, by: factor, around: NSEvent.mouseLocation, natural: natural)
         panel.setFrame(frame, display: true)
         fitControls()
-        show("\(Int((frame.width / natural.width * 100).rounded()))%")
+        show(Double(frame.width / natural.width).formatted(.percent.precision(.fractionLength(0))))
     }
 
     func actualSize() {
@@ -143,7 +143,7 @@ final class PinController: NSObject {
 
     func fade(by delta: Double) {
         state.opacity = PinGeometry.fade(state.opacity, by: delta)
-        show("\(Int((state.opacity * 100).rounded()))%")
+        show(Double(state.opacity).formatted(.percent.precision(.fractionLength(0))))
     }
 
     func nudge(dx: CGFloat, dy: CGFloat) {

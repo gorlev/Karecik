@@ -32,6 +32,7 @@ struct PermissionStep: View {
                 .buttonStyle(.pill())
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Already on? macOS may want a fresh start.").foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Button("Reopen Karecik") { Permissions.relaunch() }
                         .buttonStyle(.plain).fontWeight(.semibold).underline()
                 }

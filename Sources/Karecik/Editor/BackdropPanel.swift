@@ -31,7 +31,7 @@ struct BackdropPanel: View {
             }
             LazyVGrid(columns: columns, spacing: 7) {
                 ForEach(GradientPreset.all) { preset in
-                    swatch(.gradient(preset.id), Text(preset.id.capitalized)) { Rectangle().fill(preset.gradient) }
+                    swatch(.gradient(preset.id), Text(LocalizedName.color(preset.id.capitalized))) { Rectangle().fill(preset.gradient) }
                 }
                 solidSwatch
                 swatch(.blurredSelf, Text("Blurred screenshot")) {
@@ -131,7 +131,7 @@ struct BackdropPanel: View {
         case .story9x16: "9:16"
         }
         return Button { set { $0.aspect = aspect } } label: {
-            Text(label).font(.system(size: 11, weight: selected ? .semibold : .medium).monospacedDigit())
+            Text(label).font(.system(size: 11, weight: selected ? .semibold : .medium).monospacedDigit()).fixedSize()
                 .foregroundStyle(selected ? AnyShapeStyle(Theme.ember) : AnyShapeStyle(.secondary))
                 .frame(maxWidth: .infinity).frame(height: 24)
                 .background(Theme.ember.opacity(selected ? 0.14 : 0), in: RoundedRectangle(cornerRadius: 6, style: .continuous))

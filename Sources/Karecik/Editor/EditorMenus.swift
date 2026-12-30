@@ -37,7 +37,7 @@ enum EditorMenus {
     }
 
     private static var edit: NSMenu {
-        menu(String(localized: "Edit"), [
+        menu(String(localized: "menu.edit", defaultValue: "Edit"), [
             item(String(localized: "Undo"), #selector(EditorWindow.undo), "z"),
             item(String(localized: "Redo"), #selector(EditorWindow.redo), "z", [.command, .shift]),
             .separator(),

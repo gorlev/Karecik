@@ -154,7 +154,7 @@ final class OverlaySession {
             : isZoomed ? .zoomed : settings.showLoupe && mode != .window ? .normal : nil
         if state.loupe != nil, let color = surface.view.picture?.color(at: pixel) {
             state.readout = .init(color: color, text: ColorText.string(color, settings.colorFormat),
-                                  name: mode == .color ? ColorNames.name(for: color) : nil, copied: copiedUntil > Date())
+                                  name: mode == .color ? LocalizedName.color(ColorNames.name(for: color)) : nil, copied: copiedUntil > Date())
         }
         return state
     }

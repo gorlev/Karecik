@@ -64,9 +64,9 @@ enum Toast {
             }
         }
         return [
-            shot("toast-simple", ToastMessage(title: "Copied", symbol: "checkmark")),
-            shot("toast-detail", ToastMessage(title: "Text copied", detail: "Invoice 2041\nDue on 14 March, payable by bank transfer to the account on file.", symbol: "text.viewfinder")),
-            shot("toast-color", ToastMessage(title: "Color copied", detail: "#FF4F1F", color: Theme.emberNS)),
+            shot("toast-simple", ToastMessage(title: String(localized: "Copied"), symbol: "checkmark")),
+            shot("toast-detail", ToastMessage(title: String(localized: "Text copied"), detail: "Invoice 2041\nDue on 14 March, payable by bank transfer to the account on file.", symbol: "text.viewfinder")),
+            shot("toast-color", ToastMessage(title: String(localized: "Color copied"), detail: "#FF4F1F", color: Theme.emberNS)),
         ]
     }
 }

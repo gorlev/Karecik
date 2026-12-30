@@ -100,7 +100,7 @@ enum Loupe {
         dot.fill(); NSColor.white.withAlphaComponent(0.3).setStroke(); dot.stroke()
         let cut = NSMutableParagraphStyle(); cut.lineBreakMode = .byTruncatingTail
         let value = NSAttributedString(string: notation, attributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold), .foregroundColor: NSColor.white, .paragraphStyle: cut])
-        let name = NSAttributedString(string: ColorNames.name(for: color), attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.white.withAlphaComponent(0.65), .paragraphStyle: cut])
+        let name = NSAttributedString(string: LocalizedName.color(ColorNames.name(for: color)), attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.white.withAlphaComponent(0.65), .paragraphStyle: cut])
         let left = card.minX + 36, room = card.maxX - left - 6
         value.draw(with: CGRect(x: left, y: glass.maxY + 6, width: room, height: 16), options: .usesLineFragmentOrigin)
         name.draw(with: CGRect(x: left, y: glass.maxY + 22, width: room, height: 15), options: .usesLineFragmentOrigin)
