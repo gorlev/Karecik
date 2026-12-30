@@ -18,5 +18,5 @@ jobs:
       - run: ./build.sh
       - name: No network code outside upload
         run: tools/check-network.sh
-      - name: Every string has a Turkish translation
+      - name: Every language is complete
         run: tools/check-strings.sh

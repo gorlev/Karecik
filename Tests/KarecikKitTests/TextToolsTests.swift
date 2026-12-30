@@ -66,6 +66,20 @@ import Testing
         #expect(FilenameTemplate.sanitized(String(repeating: "ğ", count: 300)).utf8.count <= 200)
         #expect(FilenameTemplate.Token.allCases.allSatisfy { !$0.sample.isEmpty })
     }
+
+    @Test func removesTokens() {
+        #expect(FilenameTemplate.removing(.date, from: "Karecik {date} {time} {date} {time}") == "Karecik {time} {time}")
+        #expect(FilenameTemplate.removing(.app, from: "{app}") == "")
+    }
+
+    @Test func deletingABraceDeletesTheToken() {
+        func edit(_ old: String, _ new: String) -> String { FilenameTemplate.afterEdit(from: old, to: new) }
+        #expect(edit("Karecik {date}", "Karecik {date") == "Karecik ")
+        #expect(edit("{date} at {time}", "{date at {time}") == " at {time}")
+        #expect(edit("{nope}", "{nope") == "{nope" && edit("abc", "ab") == "ab")
+        // Typing and pasting are left alone.
+        #expect(edit("{date", "{date}") == "{date}" && edit("{date}", "x") == "x")
+    }
 }
 
 @Suite struct SensitiveTests {

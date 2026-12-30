@@ -4,9 +4,15 @@ struct SettingsSidebar: View {
     @Bindable var model: SettingsModel
     var body: some View {
         List(selection: Binding<SettingsTab?> { model.tab } set: { if let tab = $0 { model.tab = tab } }) {
-            ForEach(SettingsTab.allCases) { tab in 
-                Label { Text(tab.title) } icon: { Image(systemName: tab.symbol).foregroundStyle(.primary) }.tag(tab)
-             }
+            ForEach(SettingsTab.allCases) { tab in
+                Label {
+                    Text(tab.title)
+                } icon: {
+                    // Symbols differ in size. A fixed box keeps the rows and the text in line.
+                    Image(systemName: tab.symbol).font(.system(size: 13)).foregroundStyle(.primary).frame(width: 20, height: 16)
+                }
+                .tag(tab)
+            }
         }
         .listStyle(.sidebar)
         .tint(Theme.ember)

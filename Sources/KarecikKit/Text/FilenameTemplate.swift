@@ -27,6 +27,21 @@ public enum FilenameTemplate {
     public static let sampleValues = Values(date: Date(timeIntervalSince1970: 1_772_359_325), app: "Safari", title: "Apricot orchard",
                                             width: 1280, height: 800, counter: 7)
 
+    /// The template without a token, and without the gap it leaves.
+    public static func removing(_ token: Token, from template: String) -> String {
+        template.replacingOccurrences(of: token.placeholder, with: "", options: .caseInsensitive)
+            .split(separator: " ").joined(separator: " ")
+    }
+
+    /// Deleting the closing brace of a token deletes the whole token, so nobody is left with "{dat".
+    public static func afterEdit(from old: String, to new: String) -> String {
+        guard new.count == old.count - 1 else { return new }
+        let kept = new.commonPrefix(with: old)
+        guard old == kept + "}" + new.dropFirst(kept.count), let open = kept.lastIndex(of: "{"),
+              Token(rawValue: kept[kept.index(after: open)...].lowercased()) != nil else { return new }
+        return String(kept[..<open] + new.dropFirst(kept.count))
+    }
+
     /// A name without extension that every common file system accepts. Unknown tokens stay as they are.
     public static func name(_ template: String, _ values: Values, timeZone: TimeZone = .current) -> String {
         var result = "", rest = Substring(template)

@@ -444,7 +444,6 @@
 "1 month" = "1 ay";
 "3 months" = "3 ay";
 "1 year" = "1 yıl";
-"Add %@" = "%@ ekle";
 "Date" = "Tarih";
 "Time" = "Saat";
 "Year" = "Yıl";
@@ -546,8 +545,6 @@
 /* Shortcuts */
 "Record and read" = "Kayıt ve okuma";
 "Restore the default shortcuts?" = "Varsayılan kısayollar geri yüklensin mi?";
-"Prefer ⇧⌘3, ⇧⌘4, and ⇧⌘5?" = "⇧⌘3, ⇧⌘4 ve ⇧⌘5’i mi tercih edersin?";
-"macOS keeps them for its own screenshots. Open Keyboard settings, choose Keyboard Shortcuts, then Screenshots, and turn them off. After that you can record them here." = "macOS bunları kendi ekran görüntülerine ayırır. Klavye ayarlarında Klavye Kısayolları’na, ardından Ekran Resimleri’ne gidip kapat. Sonra burada atayabilirsin.";
 "Open Keyboard Settings" = "Klavye ayarlarını aç";
 "Restore default shortcuts…" = "Varsayılan kısayolları geri yükle…";
 "Restore" = "Geri yükle";
@@ -633,3 +630,9 @@
 
 "Could not copy" = "Kopyalanamadı";
 "Could not make a GIF, saved as a video" = "GIF yapılamadı, video olarak kaydedildi";
+
+"Use ⇧⌘3, ⇧⌘4, and ⇧⌘5 instead" = "Bunun yerine ⇧⌘3, ⇧⌘4 ve ⇧⌘5 kullan";
+"The keys you know from macOS, for screen, area, and window." = "macOS’ten bildiğin tuşlar: ekran, alan ve pencere için.";
+"Use These" = "Bunları kullan";
+"One more step" = "Bir adım kaldı";
+"macOS still keeps these keys for its own screenshots. Open Keyboard settings, choose Keyboard Shortcuts, then Screenshots, and turn them off." = "macOS bu tuşları hâlâ kendi ekran görüntüleri için kullanıyor. Klavye ayarlarını aç, Klavye Kestirmeleri’ni, ardından Ekran Resimleri’ni seç ve hepsini kapat.";

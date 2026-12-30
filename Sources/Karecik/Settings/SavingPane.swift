@@ -76,7 +76,7 @@ struct SavingPane: View {
     }
 }
 
-/// The template as text, chips that add a part at the cursor, and the name it makes.
+/// The template as text, chips that add or remove a part, and the name it makes.
 private struct FilenameBuilder: View {
     @Binding var template: String
     var ext: String
@@ -85,18 +85,27 @@ private struct FilenameBuilder: View {
         VStack(alignment: .leading, spacing: Theme.s3) {
             TextField("File name", text: $template, prompt: Text(verbatim: "Karecik {date}"))
                 .labelsHidden().textFieldStyle(.roundedBorder).controlSize(.large).font(.system(size: 13).monospaced())
+                .onChange(of: template) { old, new in
+                    let edited = FilenameTemplate.afterEdit(from: old, to: new)
+                    if edited != new { template = edited }
+                }
             FlowLayout {
                 ForEach(FilenameTemplate.Token.allCases) { token in
-                    let used = template.contains(token.placeholder)
-                    Button { insert(token.placeholder) } label: {
-                        Text(token.title).font(.callout)
+                    let used = template.localizedCaseInsensitiveContains(token.placeholder)
+                    Button { used ? template = FilenameTemplate.removing(token, from: template) : insert(token.placeholder) } label: {
+                        HStack(spacing: Theme.s1) {
+                            Text(token.title)
+                            if used { Image(systemName: "xmark").font(.system(size: 8, weight: .bold)).foregroundStyle(Theme.ember) }
+                        }
+                        .font(.callout)
                             .padding(.horizontal, 9).frame(height: 22)
                             .background(used ? AnyShapeStyle(Theme.ember.opacity(0.16)) : AnyShapeStyle(.primary.opacity(0.06)), in: Capsule())
                             .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                     .help(token.sample)
-                    .accessibilityLabel("Add \(token.title)")
+                    .accessibilityLabel(token.title)
+                    .accessibilityAddTraits(used ? .isSelected : [])
                 }
             }
             HStack(spacing: Theme.s2) {
