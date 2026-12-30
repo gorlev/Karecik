@@ -14,7 +14,7 @@ struct ColorDots: View {
                     .accessibilityAddTraits(color == current ? .isSelected : [])
             }
             let custom = !RGBA.palette.contains(current)
-            Button { [weak model] in ColorPanel.shared.open(current) { model?.setStyle(\.color, $0) } } label: {
+            Button { ColorPanel.shared.open(current) { model.setStyle(\.color, $0) } } label: {
                 dot(custom ? AnyShapeStyle(current.color) : AnyShapeStyle(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)), selected: custom)
             }
             .buttonStyle(.plain).help(Text("Other color…")).accessibilityLabel(Text("Other color"))
@@ -48,6 +48,12 @@ final class ColorPanel: NSObject {
         self.change = change
         panel.orderFront(nil)
     }
+    /// The change belongs to an editor, which must not stay in memory for it.
+    func close() {
+        change = nil
+        if NSColorPanel.sharedColorPanelExists { NSColorPanel.shared.close() }
+    }
+
     @objc private func picked(_ panel: NSColorPanel) {
         guard let c = panel.color.usingColorSpace(.sRGB) else { return }
         change?(RGBA(c.redComponent, c.greenComponent, c.blueComponent))
