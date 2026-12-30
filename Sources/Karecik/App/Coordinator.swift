@@ -102,6 +102,7 @@ final class Coordinator {
     private func finish(_ capture: Capture) {
         let settings = AppSettings.shared
         if settings.playSound { Sounds.shutter() }
+        StatusItem.shared.blink()
         let item = settings.keepLibrary ? LibraryStore.shared.add(capture) : nil
         if settings.autoCopy { Exporter.copy(capture.shot) }
         if settings.autoSave { Exporter.save(capture.shot, appName: capture.appName, windowTitle: capture.windowTitle) }
