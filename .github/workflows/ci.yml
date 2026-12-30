@@ -22,5 +22,7 @@ jobs:
         run: tools/check-network.sh
       - name: Every language is complete
         run: tools/check-strings.sh
+      - name: The website is complete in every language
+        run: tools/check-site.mjs
       - name: The changelog covers this version
         run: tools/release-notes.sh > /dev/null

@@ -15,13 +15,13 @@
   $$('[data-alt]').forEach(el => englishLabels[el.dataset.alt] = el.alt);
   english.title = document.title;
   english.description = $('meta[name=description]').content;
-  let lang = root.lang, live = K.live[lang];
-  const onLang = [];
+  let lang = 'en', live = K.en.live;
+  const onLang = [], picker = $('.lang select');
 
   function speak(next) {
-    lang = root.lang = next;
-    live = K.live[lang];
-    const words = lang === 'tr' ? K.tr : english, labels = lang === 'tr' ? K.labels.tr : englishLabels;
+    lang = root.lang = K[next] ? next : 'en';
+    live = K[lang].live;
+    const words = K[lang].words ?? english, labels = K[lang].labels ?? englishLabels;
     document.title = words.title;
     $('meta[name=description]').content = words.description;
     $$('[data-i]').forEach(el => { const w = words[el.dataset.i]; if (w != null) el.innerHTML = w; });
@@ -34,13 +34,19 @@
     $$('[data-alt]').forEach(el => el.alt = labels[el.dataset.alt]);
     $('.real source').srcset = `img/editor-${lang}-dark.webp`;
     $('.real img').src = `img/editor-${lang}-light.webp`;
-    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    picker.value = lang;
+    $('.lang b').textContent = picker.selectedOptions[0].text.replace(/ \(.*/, '');
     onLang.forEach(f => f());
   }
-  $$('.lang button').forEach(b => b.addEventListener('click', () => {
-    try { localStorage.setItem('lang', b.dataset.lang); } catch {}
-    speak(b.dataset.lang);
-  }));
+  picker.addEventListener('change', () => {
+    const next = picker.value;
+    // A slow file must not undo a later choice, and a missing one keeps the current language.
+    K.load(next).then(() => {
+      if (picker.value !== next) return;
+      try { localStorage.setItem('lang', next); } catch {}
+      speak(next);
+    }, () => { if (picker.value === next) picker.value = lang; });
+  });
 
   const tick = () => $('.clock').textContent = new Date().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
   onLang.push(tick);
@@ -682,7 +688,8 @@
   const once = (el, f, amount) => new IntersectionObserver((list, o) => { if (list.some(i => i.isIntersecting)) { o.disconnect(); f(); } }, { threshold: amount }).observe(el);
   if (!calm.matches) { wipe(); once(desk, introEditor, .5); once($('.reel'), () => { if (view.scrollTop === 0) autoScroll(); }, .6); }
   once($('#privacy'), net, .1);
-  speak(lang);
+  speak('en');
+  if (K.first !== 'en') K.load(K.first).then(() => speak(K.first), () => {}).then(() => root.classList.remove('waiting'));
   frame.enter();
   hint();
 })();
