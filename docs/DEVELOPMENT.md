@@ -24,7 +24,7 @@ ONLY=editor .build/debug/Karecik --snapshot build/shots
 - Annotation coordinates are base-image pixels, origin top left. Convert to points only for display.
 - The canvas and every export draw through `ShotRenderer`.
 - User-facing strings are literals in `Text("…")` or `String(localized: "…")`. English is the source, `Resources/<language>.lproj` holds the others (color names in `Colors.strings`). `tools/check-strings.sh` finds missing and unused entries. A new language also goes into `CFBundleLocalizations` in `Info.plist.in`.
-- The website speaks the same languages: `site/lang/<language>.js`, the list in `site/boot.js`, the menu in `site/index.html`, and `site/img/editor-<language>-*.webp`. `tools/check-site.mjs` finds missing lines.
+- The website speaks the same languages: `site/lang/<language>.js`, the list in `site/boot.js`, the menu in `site/index.html`, and `site/img/editor-<language>-*.webp`. `tools/check-site.mjs` finds missing lines. `tools/build-site.mjs` makes what gets published in `dist/site`: one address per language and the sitemap. When features change, update `site/llms.txt` too.
 - Colors, spacing, and motion come from `Theme`. One accent. Respect Reduce Motion. Every icon button has `.help` and an accessibility label.
 - Comments say why, not what. No dead code.
 

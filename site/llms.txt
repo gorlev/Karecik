@@ -1,0 +1,40 @@
+# Karecik
+
+> Karecik is a free, open-source screenshot app for macOS 14 or later. It captures, marks up, hides sensitive details, records, and finds screenshots by the words inside them. It uses only Apple frameworks and makes no network connections unless the user sets up upload to their own storage.
+
+- Price: free, no account
+- License: GNU GPL v3 (the name and logo are not included)
+- Platforms: Macs with Apple silicon or Intel, macOS 14 or later. No Windows, Linux, iPhone, or iPad version.
+- Written in Swift, no third-party dependencies
+- Languages: English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Japanese, Korean, Simplified Chinese
+- The name is Turkish for "little frame", pronounced kah-reh-jeek
+
+## Features
+
+- Capture: area, window, active window, whole screen, scrolling pages, a delay, or the last area again
+- Mark up: arrows, lines, shapes, pen, highlighter, text, numbered steps, magnifier, spotlight, ruler, crop, and backdrops. Edits stay editable.
+- Hide: pixelate, blur, erase, or cover. It can find emails, phone and card numbers, IBANs, IP addresses, and keys. People should check the result before they share it.
+- Read: copy text or a QR code from the screen, pick a color and see its contrast
+- Record: MP4 or GIF, with click rings, microphone, and system sound (sound in MP4 only)
+- Keep: pin a capture above other windows, drag it into any app, or search the library
+- Share: upload to the user's own S3-compatible bucket or server. Off until it is set up.
+- Automate: every action has a link, for example `karecik://capture/area`
+
+## Install
+
+Download the disk image, drag Karecik into Applications, and open it. The app is not notarized by Apple, so macOS blocks the first launch: open System Settings > Privacy & Security, scroll down, and choose Open Anyway.
+
+- [Download for Apple silicon](https://github.com/gorlev/Karecik/releases/latest/download/Karecik-AppleSilicon.dmg)
+- [Download for Intel](https://github.com/gorlev/Karecik/releases/latest/download/Karecik-Intel.dmg)
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/gorlev/Karecik/main/README.md): features, shortcuts, permissions, automation links, building from source
+- [Security and privacy](https://raw.githubusercontent.com/gorlev/Karecik/main/SECURITY.md): what the app can access and how the no-network promise is checked
+- [Changelog](https://raw.githubusercontent.com/gorlev/Karecik/main/CHANGELOG.md): what each version changed
+- [Development](https://raw.githubusercontent.com/gorlev/Karecik/main/docs/DEVELOPMENT.md): how the code is organized
+
+## Optional
+
+- [Website](https://gorlev.github.io/Karecik/): an interactive tour, also in the languages above
+- [Source code](https://github.com/gorlev/Karecik)

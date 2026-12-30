@@ -32,8 +32,8 @@
       if (el.dataset.p) el.placeholder = w;
     });
     $$('[data-alt]').forEach(el => el.alt = labels[el.dataset.alt]);
-    $('.real source').srcset = `img/editor-${lang}-dark.webp`;
-    $('.real img').src = `img/editor-${lang}-light.webp`;
+    $('.real source').srcset = `${K.base}img/editor-${lang}-dark.webp`;
+    $('.real img').src = `${K.base}img/editor-${lang}-light.webp`;
     choices.forEach(b => b.setAttribute('aria-checked', b.lang === lang));
     const name = choices.find(b => b.lang === lang).textContent;
     $('b', now).textContent = name.replace(/ \(.*/, '');
@@ -47,7 +47,8 @@
     K.load(next).then(() => {
       if (asked !== next) return;
       try { localStorage.setItem('lang', next); } catch {}
-      speak(next);
+      if (root.dataset.page && next !== lang) location.href = K.base + (next === 'en' ? '' : `${next}/`);
+      else speak(next);
     }, () => {});
   }
   const isOpen = () => picker.classList.contains('open');
