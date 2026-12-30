@@ -6,7 +6,7 @@ Versions read as major.minor.patch: 1.0.x fixes problems, 1.x.0 adds something n
 
 ## [Unreleased]
 
-## [1.0.0]
+## [1.0.0] - 2026-12-30
 
 The first release.
 
