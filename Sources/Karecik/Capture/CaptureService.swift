@@ -86,7 +86,7 @@ final class CaptureService {
         }
         let texts = colors.map { ColorText.string($0, settings.colorFormat) }
         ColorText.copy(texts.joined(separator: "\n"))
-        if texts.count == 1 { Toast.show(texts[0], detail: ColorName.of(last), symbol: "eyedropper", color: last.nsColor) }
+        if texts.count == 1 { Toast.show(texts[0], detail: ColorNames.name(for: last), symbol: "eyedropper", color: last.nsColor) }
         else { Toast.show(String(localized: "\(texts.count) colors copied"), detail: texts.joined(separator: "  "), symbol: "eyedropper", color: last.nsColor) }
     }
 

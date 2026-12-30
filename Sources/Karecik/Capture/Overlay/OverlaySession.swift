@@ -85,6 +85,8 @@ final class OverlaySession {
             // Without a new sample, or every sample would ask for the next one.
             update(samples: false)
         }
+        // Asks for the first live sample, before the mouse moves.
+        update()
         // Taking the keyboard closes popovers in other apps, so let the pictures be taken first.
         if feed.freezes {
             Task { [weak self, feed] in
@@ -147,7 +149,7 @@ final class OverlaySession {
             : isZoomed ? .zoomed : settings.showLoupe && mode != .window ? .normal : nil
         if state.loupe != nil, let color = surface.view.picture?.color(at: pixel) {
             state.readout = .init(color: color, text: ColorText.string(color, settings.colorFormat),
-                                  name: mode == .color ? ColorName.of(color) : nil, copied: copiedUntil > Date())
+                                  name: mode == .color ? ColorNames.name(for: color) : nil, copied: copiedUntil > Date())
         }
         return state
     }

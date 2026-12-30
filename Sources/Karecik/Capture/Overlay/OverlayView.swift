@@ -71,7 +71,7 @@ final class OverlayView: NSView {
     }
 
     private func placeLoupe() {
-        guard let size = state.loupe, let cursor = state.cursor, let picture, picture.rect.contains(cursor) else { loupe.isHidden = true; return }
+        guard let size = state.loupe, let cursor = state.cursor, let picture else { loupe.isHidden = true; return }
         loupe.isHidden = false
         let frame = Placement.loupe(size: LoupeView.size(size), cursor: points(cursor), anchor: state.anchor, bounds: bounds)
         // Whole pixels keep the grid sharp.
