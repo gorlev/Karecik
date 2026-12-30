@@ -20,7 +20,7 @@ ONLY=editor .build/debug/Karecik --snapshot build/shots
 
 - macOS 14 is the minimum. Newer APIs go behind `if #available`.
 - No third-party dependencies and no private APIs.
-- No network code outside `Exporter.upload`. No analytics, no update pings.
+- No network code outside `UploadConnection.swift`. No analytics, no update pings.
 - Annotation coordinates are base-image pixels, origin top left. Convert to points only for display.
 - The canvas and every export draw through `ShotRenderer`.
 - User-facing strings are literals in `Text("…")` or `String(localized: "…")`. English is the source, `Resources/tr.lproj` holds Turkish.

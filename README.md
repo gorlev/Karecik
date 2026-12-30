@@ -19,6 +19,85 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-FF4F1F" alt="GNU GPL v3"></a>
 </p>
 
-<p align="center"><img src="docs/images/editor.png" width="860" alt="The Karecik editor with an annotated screenshot"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.png">
+    <img src="docs/images/editor-light.png" width="860" alt="The Karecik editor with an annotated screenshot">
+  </picture>
+</p>
 
 A screenshot app can see everything you do. Karecik is open source, uses only Apple frameworks, and makes no network connections unless you set up upload to your own storage. [How that is enforced](SECURITY.md).
+
+## What it does
+
+| | |
+| :-: | :-: |
+| <img src="docs/images/capture.png" alt="Selecting an area with the loupe"> | <img src="docs/images/backdrop.png" alt="A backdrop behind a screenshot"> |
+| Select to the pixel, with a loupe that reads colors | Put a backdrop behind it |
+| <img src="docs/images/library.png" alt="The library"> | <img src="docs/images/welcome.png" alt="The welcome tour"> |
+| Find old captures by the words inside them | Practice on a small harbor scene first |
+
+**Capture.** Area, window, active window, whole screen, scrolling pages, a delay, or the last area again.
+
+**Mark up.** Arrows, lines, shapes, pen, highlighter, text, numbered steps, magnifier, spotlight, ruler, and crop. Cut a strip out of the middle and the rest closes up. Edits stay editable.
+
+**Hide.** Pixelate, blur, erase, or cover. *Hide Sensitive Info* finds emails, phone and card numbers, IBANs, IP addresses, and keys for you. Check the result before you share it.
+
+**Read.** Copy text or a QR code straight from the screen. Pick a color and see its contrast.
+
+**Record.** MP4 or GIF, with click rings, microphone, and system sound. MP4 only for sound.
+
+**Keep.** Pin a capture above other windows, drag it into any app, or find it later in the library.
+
+**Share.** Upload to your own S3-compatible bucket or server. Off until you set it up.
+
+## Shortcuts
+
+Hold <kbd>⌥</kbd> <kbd>⇧</kbd> and press a number. You can change them in Settings.
+
+| Key | Action | Key | Action |
+| :-: | --- | :-: | --- |
+| <kbd>1</kbd> | Repeat last area | <kbd>5</kbd> | Window |
+| <kbd>2</kbd> | Copy text or QR code | <kbd>6</kbd> | Scrolling capture |
+| <kbd>3</kbd> | Screen | <kbd>7</kbd> | Record |
+| <kbd>4</kbd> | Area | | |
+
+In the editor every tool has a letter: <kbd>A</kbd> arrow, <kbd>T</kbd> text, <kbd>B</kbd> hide, <kbd>K</kbd> backdrop. Hover a tool to see its letter.
+
+## Install
+
+Build it yourself with Xcode 26 or later:
+
+```bash
+git clone https://github.com/gorlev/karecik.git
+cd karecik
+./build.sh --open
+```
+
+This installs Karecik to `~/Applications`. Packaged builds appear on the [releases page](https://github.com/gorlev/karecik/releases). They are not notarized by Apple, so macOS blocks the first launch until you allow it in System Settings > Privacy & Security.
+
+macOS asks for these permissions when you first need them:
+
+| Permission | Used for |
+| --- | --- |
+| Screen Recording | Every capture |
+| Accessibility | Automatic scrolling only. You can scroll by hand without it. |
+| Microphone | Recording your voice |
+
+## Automate
+
+Every action has a link, for scripts, launchers, and macro keys:
+
+```bash
+open "karecik://capture/area"
+```
+
+Others: `capture/screen`, `capture/window`, `capture/active-window`, `capture/scrolling`, `capture/repeat`, `capture/delayed`, `record`, `text`, `color`, `open/clipboard`, `open/file`, `pin/clipboard`, `restore`, `library`, `settings`.
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The app speaks English and Turkish.
+
+## License
+
+[GNU GPL v3](LICENSE). You may use, change, and share the code. If you distribute it, modified or not, you must offer the source under the same license. The name and logo are not included: see [TRADEMARK.md](TRADEMARK.md).

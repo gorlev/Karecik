@@ -134,7 +134,7 @@ enum Exporter {
         }
     }
 
-    /// Uploads to the user's own storage and copies the link. The only network code in the app.
+    /// Uploads to the user's own storage and copies the link.
     static func upload(_ shot: Shot) async throws -> URL {
         let settings = AppSettings.shared
         guard settings.uploadKind != .off else { throw UploadError.off }
