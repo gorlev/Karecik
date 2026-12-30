@@ -147,24 +147,15 @@ enum Exporter {
                                   accessKey: settings.s3AccessKey, secretKey: SecretStore.shared.get("s3Secret") ?? "",
                                   publicBaseURL: settings.s3PublicBaseURL)
             let put = try target.put(file.data, key: name, contentType: type)
-            _ = try await send(put.request)
+            _ = try await UploadConnection.send(put.request)
             link = put.link
         } else {
             let target = CustomTarget(url: settings.customUploadURL, token: SecretStore.shared.get("customToken") ?? "")
-            link = try CustomTarget.link(from: try await send(target.post(file.data, filename: name, contentType: type)))
+            link = try CustomTarget.link(from: try await UploadConnection.send(target.post(file.data, filename: name, contentType: type)))
         }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(link.absoluteString, forType: .string)
         return link
-    }
-
-    private static func send(_ request: URLRequest) async throws -> Data {
-        let (data, response) = try await URLSession.shared.data(for: request, delegate: SecureRedirects())
-        guard let status = (response as? HTTPURLResponse)?.statusCode else { throw UploadError.badResponse }
-        guard (200..<300).contains(status) else {
-            throw UploadError.server(status, String(decoding: data.prefix(200), as: UTF8.self))
-        }
-        return data
     }
 
     /// Two-frame before and after GIF.
@@ -249,12 +240,5 @@ private final class FormatPicker: NSObject {
 
     @objc private func changed() {
         panel?.allowedContentTypes = [Self.choices[max(popup.indexOfSelectedItem, 0)].2]
-    }
-}
-
-private final class SecureRedirects: NSObject, URLSessionTaskDelegate {
-    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
-                                newRequest request: URLRequest) async -> URLRequest? {
-        request.url?.scheme == "https" ? request : nil
     }
 }

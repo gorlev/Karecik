@@ -88,7 +88,7 @@ struct StitcherTests {
             Page.text(c, Page.sentence(4 + i % 5, &random), x: 24 + shift, y: CGFloat(i * 21) - top)
         }
         func frame(_ top: Int, shift: CGFloat) -> CGImage {
-            picture(600, 400) { c in
+            stitchPicture(600, 400) { c in
                 fill(c, CGRect(x: 0, y: 0, width: 600, height: 400), 1)
                 for i in 0..<60 { line(c, i, shift: shift, top: CGFloat(top)) }
             }
@@ -112,7 +112,7 @@ struct StitcherTests {
     }
 
     @Test func identicalRowsFollowTheRhythm() {
-        let page = picture(600, 2000) { c in
+        let page = stitchPicture(600, 2000) { c in
             fill(c, CGRect(x: 0, y: 0, width: 600, height: 2000), 1)
             Page.text(c, "Heading that anchors the first step", x: 20, y: 150, size: 24)
             for y in stride(from: 200, to: 2000, by: 25) { Page.text(c, "the same row again and again", x: 20, y: CGFloat(y)) }
@@ -124,7 +124,7 @@ struct StitcherTests {
     }
 
     @Test func blankStretchKeepsGoing() {
-        let page = picture(600, 1800) { c in
+        let page = stitchPicture(600, 1800) { c in
             fill(c, CGRect(x: 0, y: 0, width: 600, height: 1800), 1)
             for y in stride(from: 10, to: 330, by: 21) { Page.text(c, "row \(y * y) before the gap", x: 20, y: CGFloat(y)) }
             for y in stride(from: 900, to: 1800, by: 21) { Page.text(c, "row \(y * y) after the gap", x: 20, y: CGFloat(y)) }

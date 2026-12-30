@@ -15,7 +15,7 @@ struct SeededRandom: RandomNumberGenerator {
 }
 
 /// Top-left origin drawing into a BGRA picture.
-func picture(_ width: Int, _ height: Int, _ draw: (CGContext) -> Void) -> CGImage {
+func stitchPicture(_ width: Int, _ height: Int, _ draw: (CGContext) -> Void) -> CGImage {
     let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: PixelCanvas.bitmapInfo)!
     context.translateBy(x: 0, y: CGFloat(height))
@@ -75,7 +75,7 @@ enum Page {
     /// Paragraphs, headings, and a few pictures.
     static func article(width: Int = 600, height: Int, seed: UInt64 = 7) -> CGImage {
         var random = SeededRandom(seed)
-        return picture(width, height) { c in
+        return stitchPicture(width, height) { c in
             fill(c, CGRect(x: 0, y: 0, width: width, height: height), 1)
             var y: CGFloat = 14
             while y < CGFloat(height) {
@@ -98,7 +98,7 @@ enum Page {
 
     /// Rows that repeat exactly except for a short number.
     static func table(width: Int = 600, height: Int, rowHeight: Int = 24) -> CGImage {
-        picture(width, height) { c in
+        stitchPicture(width, height) { c in
             fill(c, CGRect(x: 0, y: 0, width: width, height: height), 1)
             for row in 0...(height / rowHeight) {
                 let y = CGFloat(row * rowHeight)
@@ -130,7 +130,7 @@ struct Viewport {
 
     func frame(at offset: Int, extra: ((CGContext) -> Void)? = nil) -> CGImage {
         let width = page.width
-        let image = picture(width, height) { c in
+        let image = stitchPicture(width, height) { c in
             fill(c, CGRect(x: 0, y: 0, width: width, height: height), 1)
             let top = max(0, offset), rows = min(contentHeight, page.height - top)
             if rows > 0, let part = page.cropping(to: CGRect(x: 0, y: top, width: width, height: rows)) {
@@ -161,7 +161,7 @@ struct Viewport {
     /// The picture a perfect stitch would give for a scroll from `from` to `to`.
     func expected(from: Int, to: Int) -> CGImage {
         let rows = to - from + contentHeight
-        return picture(page.width, rows + header + footer) { c in
+        return stitchPicture(page.width, rows + header + footer) { c in
             blit(c, page.cropping(to: CGRect(x: 0, y: from, width: page.width, height: rows))!, at: CGPoint(x: 0, y: header))
             let plain = frame(at: from)
             if header > 0 { blit(c, plain.cropping(to: CGRect(x: 0, y: 0, width: page.width, height: header))!, at: .zero) }
