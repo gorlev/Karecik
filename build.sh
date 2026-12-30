@@ -5,6 +5,7 @@
 #   ./build.sh --install       also copy it to ~/Applications
 #   ./build.sh --open          install, quit the running copy, open the new one
 #   ./build.sh --debug         debug configuration
+#   ./build.sh --arm64         for Apple silicon only (--x86_64 for Intel)
 #   ./build.sh --universal     arm64 + x86_64
 #
 # SIGN_IDENTITY picks the code signing certificate. Without it the first
@@ -20,6 +21,7 @@ for arg in "$@"; do case $arg in
   --debug) config=debug ;;
   --install) install=1 ;;
   --open) install=1; open=1 ;;
+  --arm64|--x86_64) arch=(--arch ${arg#--}) ;;
   --universal) arch=(--arch arm64 --arch x86_64) ;;
   *) echo "unknown option $arg"; exit 2 ;;
 esac; done

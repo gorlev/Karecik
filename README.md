@@ -22,7 +22,8 @@
 <p align="center"><img src="docs/images/demo.svg" width="860" alt="Karecik selects a window, marks it up, hides private details, and puts a backdrop behind it"></p>
 
 <p align="center">
-  <a href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik.dmg"><b>Download for macOS</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-AppleSilicon.dmg"><b>Download for Apple silicon</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-Intel.dmg"><b>Download for Intel</b></a> &nbsp;·&nbsp;
   <a href="https://gorlev.github.io/Karecik/">Website</a> &nbsp;·&nbsp;
   <a href="#build-it-yourself">Build it yourself</a>
 </p>
@@ -74,7 +75,7 @@ In the editor every tool has a letter: <kbd>A</kbd> arrow, <kbd>T</kbd> text, <k
 
 ## Install
 
-1. Download [Karecik.dmg](https://github.com/gorlev/Karecik/releases/latest/download/Karecik.dmg). One file for Apple silicon and Intel, macOS 14 or later.
+1. Download Karecik for [Apple silicon](https://github.com/gorlev/Karecik/releases/latest/download/Karecik-AppleSilicon.dmg) or [Intel](https://github.com/gorlev/Karecik/releases/latest/download/Karecik-Intel.dmg). You need macOS 14 or later. In the Apple menu, About This Mac shows a **Chip** on Apple silicon and a **Processor** on Intel.
 2. Drag Karecik into Applications and open it.
 3. macOS blocks the first launch, because the app is not notarized by Apple. Open System Settings > Privacy & Security, scroll down, and choose **Open Anyway**.
 
