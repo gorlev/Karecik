@@ -61,12 +61,16 @@ enum TextRecognizer {
         for tile in Tiles.split(width: image.width, height: image.height) {
             guard let part = tile.rect.height == CGFloat(image.height) ? image : image.cropping(to: tile.rect) else { continue }
 
-            let text = VNRecognizeTextRequest()
-            text.recognitionLevel = .accurate
-            text.usesLanguageCorrection = true
-            if languages.isEmpty { text.automaticallyDetectsLanguage = true } else { text.recognitionLanguages = languages }
+            let text: VNRecognizeTextRequest
+            do {
+                text = try perform(.accurate, on: part, languages: languages)
+            } catch {
+                // The accurate model can fail to load, for example while macOS rebuilds its cache.
+                // The fast one needs no such model and still reads most text.
+                text = try perform(.fast, on: part, languages: languages)
+            }
             let barcodes = VNDetectBarcodesRequest()
-            try VNImageRequestHandler(cgImage: part).perform([text, barcodes])
+            try VNImageRequestHandler(cgImage: part).perform([barcodes])
 
             for observation in text.results ?? [] {
                 guard let candidate = observation.topCandidates(1).first else { continue }
@@ -81,6 +85,19 @@ enum TextRecognizer {
             }
         }
         return RecognizedText(lines: ReadingOrder.sorted(lines, rect: \.rect), codes: codes)
+    }
+
+    nonisolated private static func perform(_ level: VNRequestTextRecognitionLevel, on image: CGImage,
+                                            languages: [String]) throws -> VNRecognizeTextRequest {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = level
+        request.usesLanguageCorrection = true
+        // The fast level knows fewer languages.
+        let known = level == .fast ? try request.supportedRecognitionLanguages() : languages
+        let wanted = languages.filter(known.contains)
+        if wanted.isEmpty { request.automaticallyDetectsLanguage = true } else { request.recognitionLanguages = wanted }
+        try VNImageRequestHandler(cgImage: image).perform([request])
+        return request
     }
 
     /// Vision's normalized, bottom-left rectangle as image pixels from the top left.
