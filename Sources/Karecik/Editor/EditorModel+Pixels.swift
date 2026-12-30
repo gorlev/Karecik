@@ -61,9 +61,13 @@ extension EditorModel {
 
     /// Where e-mails, card numbers, keys, and the like stand, with a little room around them.
     static func sensitiveAreas(in text: RecognizedText, frame: CGRect) -> [CGRect] {
-        text.lines.flatMap { line in
+        let boxes: [CGRect] = text.lines.flatMap { line in
             SensitivePatterns.matches(in: line.text).compactMap { line.box($0.range) }
-        }.map { $0.insetBy(dx: -$0.height * 0.15, dy: -$0.height * 0.12).integral.intersection(frame) }
+        }
+        return boxes.map { box in
+            let room = CGSize(width: box.height * 0.15, height: box.height * 0.12)
+            return box.insetBy(dx: -room.width, dy: -room.height).integral.intersection(frame)
+        }
     }
 
     /// Finds e-mails, card numbers, keys, and the like, and covers them one after another.

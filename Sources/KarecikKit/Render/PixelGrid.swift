@@ -44,7 +44,8 @@ struct PixelGrid {
             let (shift, w) = weights[y % factor], base = y / factor + shift
             let rows = (0..<4).map { wide[min(max(base + $0 - 1, 0), height - 1)] }
             for x in 0..<result.width {
-                var c = rows[0][x] * w[0] + rows[1][x] * w[1] + rows[2][x] * w[2] + rows[3][x] * w[3]
+                var c = SIMD4<Float>.zero
+                for k in 0..<4 { c += rows[k][x] * w[k] }
                 let grain = Float(noise.unit(at: y * result.width + x)) - 0.5
                 c = SIMD4(c.x + grain, c.y + grain, c.z + grain, c.w)
                 result.cells.append(c)

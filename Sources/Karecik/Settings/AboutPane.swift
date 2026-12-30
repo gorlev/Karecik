@@ -22,6 +22,7 @@ struct AboutPane: View {
             }
             .foregroundStyle(.primary)
             .padding(.top, 20)
+            Button("Welcome Tour") { OnboardingController.show() }.padding(.top, 20)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
