@@ -8,6 +8,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 
 # The app sources need the KarecikKit module to type-check; an earlier build usually has it.
+# Older toolchains keep it in a Modules folder.
 swift build --target KarecikKit >/dev/null
 products=$(swift build --show-bin-path)
 # Emitting a module is the cheapest compiler run that still writes the string keys.
@@ -15,7 +16,7 @@ mkdir "$out/kit" "$out/app"
 flags=(-emit-module -wmo -swift-version 5 -target "$(uname -m)-apple-macosx14.0" -emit-localized-strings -emit-localized-strings-path)
 xcrun swiftc $flags "$out/kit" -module-name KarecikKit -emit-module-path "$out/KarecikKit.swiftmodule" Sources/KarecikKit/**/*.swift
 xcrun swiftc $flags "$out/app" -module-name Karecik -emit-module-path "$out/Karecik.swiftmodule" \
-  -default-isolation MainActor -I "$products" Sources/Karecik/**/*.swift
+  -default-isolation MainActor -I "$products" -I "$products/Modules" Sources/Karecik/**/*.swift
 
 python3 -I - "$out" "$@" <<'PY'
 import glob, json, os, re, subprocess, sys

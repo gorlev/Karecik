@@ -65,13 +65,16 @@ private func movie(_ url: URL) async throws -> (video: AVAssetTrack, audio: [AVA
 
 private func frameTimes(_ url: URL) async throws -> [Double] {
     let asset = AVURLAsset(url: url)
-    let reader = try AVAssetReader(asset: asset)
-    let output = AVAssetReaderTrackOutput(track: try #require(try await asset.loadTracks(withMediaType: .video).first), outputSettings: nil)
-    reader.add(output)
-    reader.startReading()
-    var times: [Double] = []
-    while let sample = output.copyNextSampleBuffer() { if sample.numSamples > 0 { times.append(sample.presentationTimeStamp.seconds) } }
-    return times.sorted()
+    let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
+    return try await BlockingWork.run { _ in
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
+        reader.add(output)
+        reader.startReading()
+        var times: [Double] = []
+        while let sample = output.copyNextSampleBuffer() { if sample.numSamples > 0 { times.append(sample.presentationTimeStamp.seconds) } }
+        return times.sorted()
+    }
 }
 
 struct PauseTimelineTests {

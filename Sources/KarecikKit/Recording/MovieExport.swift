@@ -12,7 +12,10 @@ public enum MovieExport {
         let whole = CMTimeRange(start: .zero, duration: try await asset.load(.duration))
         let range = range?.intersection(whole) ?? whole
         do {
-            try writeGIF(asset, track, size, range, to: target, framesPerSecond: framesPerSecond, maxWidth: maxWidth, progress: progress)
+            try await BlockingWork.run { checkCancellation in
+                try writeGIF(asset, track, size, range, to: target, framesPerSecond: framesPerSecond, maxWidth: maxWidth,
+                             progress: progress, checkCancellation: checkCancellation)
+            }
         } catch {
             try? FileManager.default.removeItem(at: target)
             throw error
@@ -20,7 +23,8 @@ public enum MovieExport {
     }
 
     private static func writeGIF(_ asset: AVAsset, _ track: AVAssetTrack, _ size: CGSize, _ range: CMTimeRange, to target: URL,
-                                 framesPerSecond: Double, maxWidth: Int, progress: (@Sendable (Double) -> Void)?) throws {
+                                 framesPerSecond: Double, maxWidth: Int, progress: (@Sendable (Double) -> Void)?,
+                                 checkCancellation: () throws -> Void) throws {
         let width = min(maxWidth, Int(size.width)), height = max(1, Int((size.height * CGFloat(width) / size.width).rounded()))
         let reader = try AVAssetReader(asset: asset)
         reader.timeRange = range
@@ -36,7 +40,7 @@ public enum MovieExport {
         // the last frame before a still stretch is never skipped.
         var held: [UInt32]?
         while let sample = autoreleasepool(invoking: { output.copyNextSampleBuffer() }) {
-            try Task.checkCancellation()
+            try checkCancellation()
             guard let buffer = sample.imageBuffer else { continue }
             let time = max(0, (sample.presentationTimeStamp - range.start).seconds)
             if let frame = held, time > tick + 0.0005 {
