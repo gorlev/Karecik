@@ -69,14 +69,26 @@ svg, img { display: block; }
 nav { display: flex; gap: 4px; }
 nav a, .get { padding: 5px 10px; border-radius: 6px; }
 @media (hover: hover) { nav a:hover, .get:hover { background: var(--wash); } }
-.lang { position: relative; margin-left: auto; display: flex; align-items: center; gap: 6px; height: 44px; padding-inline: 10px; white-space: nowrap; }
-.lang::before { content: ""; position: absolute; inset: 7px 0; border-radius: 6px; z-index: -1; }
-.lang b { font-weight: 500; } .lang .i { width: 16px; height: 16px; flex: none; } .lang .down { width: 9px; opacity: .6; }
-/* The system's own menu opens over the label, so it works with every keyboard, phone, and screen reader. */
-.lang select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
-.lang select, .lang option { color: #16181D; background: #fff; }
-.lang:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -5px; border-radius: 10px; }
-@media (hover: hover) { .lang:hover::before { background: var(--wash); } }
+.lang { position: relative; margin-left: auto; }
+.now { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding-inline: 10px; font-weight: 500; white-space: nowrap; }
+.now::before { content: ""; position: absolute; inset: 7px 0; border-radius: 6px; z-index: -1; }
+.now b { font-weight: 500; } .now .i { width: 16px; height: 16px; } .now .down { width: 9px; opacity: .6; transition: transform .25s var(--out); }
+.now[aria-expanded=true]::before { background: var(--wash); } .now[aria-expanded=true] .down { transform: rotate(180deg); }
+.now:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; border-radius: 10px; }
+@media (hover: hover) { .now:hover::before { background: var(--wash); } }
+/* Drops from the bar like a menu of the system, in the page's own colors */
+.menu {
+  position: absolute; top: 42px; right: 0; min-width: 214px; max-height: calc(100svh - 56px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px;
+  color: var(--ink); background: color-mix(in srgb, var(--panel) 88%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 50px -18px rgba(0, 0, 0, .45);
+  visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.96); transform-origin: calc(100% - 40px) 0; transition: opacity .14s, transform .14s, visibility 0s .14s;
+}
+.open > .menu { visibility: visible; opacity: 1; transform: none; transition: opacity .12s, transform .3s var(--spring); }
+.menu button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 0 14px 0 8px; border-radius: 8px; font-weight: 500; text-align: start; white-space: nowrap; }
+.menu .i { width: 16px; height: 16px; stroke-width: 2; color: var(--ember); visibility: hidden; } .menu [aria-checked=true] .i { visibility: inherit; }
+.menu button:focus { outline: 0; background: var(--ember); color: #16181D; } .menu button:focus .i { color: inherit; }
+@media (pointer: coarse) { .menu button { min-height: 44px; font-size: 16px; } }
+@media (forced-colors: active) { .menu { border: 1px solid; } .menu button:focus { outline: 2px solid; outline-offset: -2px; } }
 .waiting body { visibility: hidden; }
 :lang(ja) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.18; }
 :lang(ko) { word-break: keep-all; } :lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
@@ -340,7 +352,7 @@ footer a { color: var(--ink); }
   footer { grid-template-columns: 1fr; }
 }
 @media (max-width: 430px) { .mail dl div { grid-template-columns: 56px 1fr; } :is(:lang(es), :lang(pt)) .mail dl div { grid-template-columns: 62px 1fr; } .mail dd { font-size: 13.5px; letter-spacing: -.01em; } }
-@media (max-width: 350px) { .lang .i:first-child { display: none; } .mail { padding-inline: 14px; } .mail dd { font-size: 11.5px; letter-spacing: -.03em; } }
+@media (max-width: 350px) { .now .i:first-child { display: none; } .mail { padding-inline: 14px; } .mail dd { font-size: 11.5px; letter-spacing: -.03em; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }

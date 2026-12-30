@@ -12,7 +12,7 @@ const english = { words: { title: '', description: '' }, labels: {}, live: page.
 for (const [, , key, text] of html.matchAll(/<(\w+)[^>]*?\sdata-i="(\w+)"[^>]*>(.*?)<\/\1>/gs)) english.words[key] = text;
 for (const [, key] of html.matchAll(/\sdata-(?:a|alt)="(\w+)"/g)) english.labels[key] = '';
 
-const offered = [...html.match(/<select[\s\S]*?<\/select>/)?.[0].matchAll(/<option value="([\w-]+)"/g) ?? []].map(m => m[1]);
+const offered = [...html.match(/<ul class="menu"[\s\S]*?<\/ul>/)?.[0].matchAll(/ lang="([\w-]+)"/g) ?? []].map(m => m[1]);
 const files = fs.readdirSync(new URL('lang/', site)).map(f => f.replace('.js', ''));
 const problems = [];
 if (process.argv.length < 3 && offered.filter(l => l !== 'en').sort().join() !== files.sort().join()) problems.push(`the menu offers ${offered}, lang/ holds ${files}`);

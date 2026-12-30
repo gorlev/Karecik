@@ -16,7 +16,7 @@
   english.title = document.title;
   english.description = $('meta[name=description]').content;
   let lang = 'en', live = K.en.live;
-  const onLang = [], picker = $('.lang select');
+  const onLang = [], picker = $('.lang'), now = $('.now'), choices = $$('.menu button');
 
   function speak(next) {
     lang = root.lang = K[next] ? next : 'en';
@@ -34,19 +34,50 @@
     $$('[data-alt]').forEach(el => el.alt = labels[el.dataset.alt]);
     $('.real source').srcset = `img/editor-${lang}-dark.webp`;
     $('.real img').src = `img/editor-${lang}-light.webp`;
-    picker.value = lang;
-    $('.lang b').textContent = picker.selectedOptions[0].text.replace(/ \(.*/, '');
+    choices.forEach(b => b.setAttribute('aria-checked', b.lang === lang));
+    const name = choices.find(b => b.lang === lang).textContent;
+    $('b', now).textContent = name.replace(/ \(.*/, '');
+    now.setAttribute('aria-label', `${labels.lang}: ${name}`);
     onLang.forEach(f => f());
   }
-  picker.addEventListener('change', () => {
-    const next = picker.value;
+  let asked = null;
+  function choose(next) {
+    asked = next;
     // A slow file must not undo a later choice, and a missing one keeps the current language.
     K.load(next).then(() => {
-      if (picker.value !== next) return;
+      if (asked !== next) return;
       try { localStorage.setItem('lang', next); } catch {}
       speak(next);
-    }, () => { if (picker.value === next) picker.value = lang; });
+    }, () => {});
+  }
+  const isOpen = () => picker.classList.contains('open');
+  function menu(open, back = true) {
+    if (open === isOpen()) return;
+    picker.classList.toggle('open', open);
+    now.setAttribute('aria-expanded', open);
+    if (open) choices.find(b => b.lang === lang).focus({ preventScroll: true });
+    else if (back) now.focus({ preventScroll: true });
+  }
+  now.addEventListener('click', () => menu(!isOpen()));
+  choices.forEach(b => {
+    b.addEventListener('click', () => { menu(false); choose(b.lang); });
+    b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && isOpen()) b.focus({ preventScroll: true }); });
   });
+  picker.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!isOpen()) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); menu(true); } return; }
+    const at = choices.indexOf(document.activeElement), n = choices.length;
+    const to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); choices[to].focus(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); menu(false); }
+    else if (e.key === 'Tab') menu(false);
+    else if (e.key.length === 1 && e.key !== ' ') {
+      const hit = [...choices.slice(at + 1), ...choices].find(b => b.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (hit) hit.focus();
+    }
+  });
+  document.addEventListener('pointerdown', e => { if (!picker.contains(e.target)) menu(false, false); }, true);
+  addEventListener('blur', () => menu(false, false));
 
   const tick = () => $('.clock').textContent = new Date().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
   onLang.push(tick);
