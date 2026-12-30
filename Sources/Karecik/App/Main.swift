@@ -32,6 +32,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    /// Edits, new captures, and recordings are written in the background. Quitting waits for them.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard EditorController.prepareToQuit() else { return .terminateCancel }
+        Task {
+            await ScreenRecorder.shared.finishSaving()
+            await LibraryStore.shared.finishWriting()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
 }
 
 /// The app lives in the menu bar. While a real window is open it also gets a Dock icon and menus.

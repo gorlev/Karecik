@@ -17,5 +17,8 @@ final class EditorController {
         controller.present(offset: CGFloat(open.count - 1).truncatingRemainder(dividingBy: 6) * 24)
     }
 
+    /// False when the user wants to stay because of unsaved changes.
+    static func prepareToQuit() -> Bool { open.allSatisfy { $0.prepareToQuit() } }
+
     static func closed(_ controller: EditorWindowController) { open.removeAll { $0 === controller } }
 }

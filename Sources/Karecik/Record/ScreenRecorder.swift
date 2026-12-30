@@ -21,6 +21,7 @@ final class ScreenRecorder {
     @ObservationIgnored private var preparation: Task<Void, Never>?
     @ObservationIgnored private var session: Session?
     @ObservationIgnored private var clockTick: Timer?
+    @ObservationIgnored private var saving: Task<Void, Never>?
 
     /// Everything that exists only while recording.
     private struct Session {
@@ -154,7 +155,8 @@ final class ScreenRecorder {
     private func stop() {
         guard let session = beginClosing() else { return }
         let end = MovieWriter.now
-        Task {
+        saving = Task {
+            defer { saving = nil }
             do {
                 await session.engine.stop()
                 let movie = try await session.writer.finish(at: end)
@@ -175,6 +177,9 @@ final class ScreenRecorder {
             }
         }
     }
+
+    /// Waits for a stopped recording to reach its folder.
+    func finishSaving() async { await saving?.value }
 
     /// Takes the session, so that no second stop, discard, or stream error can end it again.
     private func beginClosing() -> Session? {

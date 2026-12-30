@@ -105,7 +105,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
         if item == nil, AppSettings.shared.keepLibrary {
             item = LibraryStore.shared.add(Capture(image: model.shot.base, scale: model.shot.scale))
         }
-        if item == nil { unsaved = true; window?.isDocumentEdited = true; return }
+        guard let item, LibraryStore.shared.contains(item) else { markUnsaved(); return }
         persistTask?.cancel()
         persistTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1))
@@ -116,9 +116,11 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
     private func persist() {
         persistTask?.cancel()
         persistTask = nil
-        if let item { LibraryStore.shared.update(item, with: model.shot) }
+        // Deleted from the library meanwhile: this window has the only copy.
+        if let item, !LibraryStore.shared.update(item, with: model.shot) { markUnsaved() }
     }
 
+    private func markUnsaved() { unsaved = true; window?.isDocumentEdited = true }
     private func saved() { unsaved = false; window?.isDocumentEdited = false }
 
     // MARK: Closing
@@ -134,14 +136,9 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
 
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         model.canvas?.endTextEditing()
+        if persistTask != nil { persist() }
         guard unsaved else { return true }
-        let alert = NSAlert()
-        alert.messageText = String(localized: "Save this screenshot?")
-        alert.informativeText = String(localized: "It is not kept in the library, so your changes would be lost.")
-        alert.addButton(withTitle: String(localized: "Save"))
-        alert.addButton(withTitle: String(localized: "Cancel"))
-        alert.addButton(withTitle: String(localized: "Don’t Save")).hasDestructiveAction = true
-        alert.beginSheetModal(for: sender) { [weak self] response in
+        saveAlert().beginSheetModal(for: sender) { [weak self] response in
             switch response {
             case .alertFirstButtonReturn: if self?.save() == true { sender.close() }
             case .alertThirdButtonReturn: sender.close()
@@ -149,6 +146,30 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSMenu
             }
         }
         return false
+    }
+
+    /// Hands pending edits to the library, or asks about them. False when the user wants to stay.
+    func prepareToQuit() -> Bool {
+        model.canvas?.endTextEditing()
+        if persistTask != nil { persist() }
+        guard unsaved else { return true }
+        NSApp.activate()
+        window?.makeKeyAndOrderFront(nil)
+        switch saveAlert().runModal() {
+        case .alertFirstButtonReturn: return save()
+        case .alertThirdButtonReturn: return true
+        default: return false
+        }
+    }
+
+    private func saveAlert() -> NSAlert {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Save this screenshot?")
+        alert.informativeText = String(localized: "It is not kept in the library, so your changes would be lost.")
+        alert.addButton(withTitle: String(localized: "Save"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.addButton(withTitle: String(localized: "Don’t Save")).hasDestructiveAction = true
+        return alert
     }
 
     func windowWillClose(_ notification: Notification) {

@@ -63,6 +63,52 @@ private func capture(_ date: Date = Date(), app: String = "Safari") -> Capture {
         #expect(second.items[0].edited != nil)
     }
 
+    @Test func editsOfADeletedItemAreRefused() async throws {
+        let root = temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = store(root)
+        let item = try #require(library.add(capture()))
+        let shot = try #require(library.shot(for: item))
+        #expect(library.update(item, with: shot))
+        library.delete(item)
+        #expect(!library.update(item, with: shot))
+        #expect(!library.contains(item))
+        await library.settle()
+    }
+
+    @Test func picturesDoNotStayInMemory() async throws {
+        let root = temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = store(root)
+        weak var base: CGImage?
+        try await {
+            var shot = capture().shot
+            shot.annotations = [Annotation(kind: .redact, rect: CGRect(x: 10, y: 10, width: 40, height: 20)),
+                                Annotation(kind: .highlighter, points: [.zero, CGPoint(x: 30, y: 20)])]
+            let item = try #require(library.add(Capture(image: shot.base, scale: 2)))
+            library.update(item, with: shot)
+            base = shot.base
+            await library.settle()
+        }()
+        // The last write lets go of the picture just after it reports back.
+        for _ in 0..<50 where base != nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(base == nil)
+    }
+
+    @Test func finishedWritesCanBeReadBack() async throws {
+        let root = temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = LibraryStore(root: root, days: { 30 }, read: { _ in try? await Task.sleep(for: .seconds(60)); return nil })
+        let item = try #require(library.add(capture()))
+        var shot = try #require(library.shot(for: item))
+        shot.annotations = [Annotation(kind: .arrow, points: [.zero, CGPoint(x: 30, y: 20)])]
+        library.update(item, with: shot)
+        // Quitting does not wait for text recognition.
+        await library.finishWriting()
+        let again = store(root)
+        #expect(again.shot(for: again.items[0])?.annotations.count == 1)
+    }
+
     @Test func damagedItemsAreSkipped() async throws {
         let root = temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
