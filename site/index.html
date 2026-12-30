@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Karecik: a small, fast screenshot app for macOS</title>
+<meta name="description" content="Capture, mark up, hide and find screenshots on your Mac. Free, open source, and makes no network connections unless you set up upload.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A9D6DF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141B33" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://gorlev.github.io/Karecik/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karecik">
+<meta property="og:url" content="https://gorlev.github.io/Karecik/">
+<meta property="og:title" content="Karecik: a little frame for everything on your screen">
+<meta property="og:description" content="A small, fast screenshot app for macOS that keeps your screen to itself. Free and open source.">
+<meta property="og:image" content="https://gorlev.github.io/Karecik/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ferry on the Bosphorus inside four viewfinder corners, next to the name Karecik">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="boot.js"></script>
+<script src="strings.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset=".55" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky3)"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+<linearGradient id="dsky" x2="0" y2="1"><stop stop-color="#8FCFE0"/><stop offset="1" stop-color="#FFE2BF"/></linearGradient>
+<linearGradient id="dsea" x2="0" y2="1"><stop stop-color="#3F97AA"/><stop offset=".35" stop-color="#1B5F80"/><stop offset="1" stop-color="#0A1A33"/></linearGradient>
+<path id="bracket" d="M0 71V50A50 50 0 0 1 50 0H71A13 13 0 0 1 71 26H50A24 24 0 0 0 26 50V71A13 13 0 0 1 0 71Z"/>
+<path id="b20" d="M20 91V70A50 50 0 0 1 70 20H91A13 13 0 0 1 91 46H70A24 24 0 0 0 46 70V91A13 13 0 0 1 20 91Z"/>
+<g id="art"><use href="#sky-part"/><use href="#sun-part"/><use href="#land-part"/></g>
+<g id="sky-part">
+<rect y="-90" width="1440" height="691" fill="url(#sky)"/>
+<g class="stars" fill="#fff"><circle cx="180" cy="90" r="2.4"/><circle cx="300" cy="200" r="1.6"/><circle cx="420" cy="70" r="1.6"/><circle cx="560" cy="150" r="2.4"/><circle cx="660" cy="60" r="1.6"/><circle cx="740" cy="210" r="1.6"/><circle cx="830" cy="100" r="2.4"/><circle cx="905" cy="170" r="1.6"/><circle cx="1000" cy="70" r="1.6"/><circle cx="1100" cy="230" r="2.4"/><circle cx="1190" cy="120" r="1.6"/><circle cx="1290" cy="60" r="1.6"/><circle cx="1370" cy="240" r="2.4"/><circle cx="70" cy="240" r="1.6"/><circle cx="480" cy="260" r="1.6"/><circle cx="1240" cy="330" r="2.4"/></g>
+</g>
+<circle id="sun-part" cx="1034" cy="420" r="58" fill="var(--sun)"/>
+<g id="land-part">
+<path fill="var(--far)" d="M0 602L0 505.5L16 500.7L32 496.7L48 493.5L64 491.3L80 490.1L96 490L112 490.9L128 492.8L144 495.8L160 499.6L176 504.4L192 509.8L208 515.9L224 522.5L240 529.4L256 536.5L272 543.6L288 550.5L304 557.2L320 563.5L336 569.2L352 574.2L368 578.4L384 581.8L400 584.2L416 585.7L432 586.2L448 585.8L464 584.5L480 582.2L496 579.3L512 575.6L528 571.3L544 566.6L560 561.6L576 556.4L592 551.1L608 546L624 541.1L640 536.5L656 532.4L672 528.9L688 526L704 523.9L720 522.4L736 521.7L752 521.8L768 522.6L784 524.1L800 526.1L816 528.8L832 531.8L848 535.1L864 538.7L880 542.3L896 545.9L912 549.3L928 552.4L944 555.1L960 557.2L976 558.8L992 559.8L1008 560L1024 559.6L1040 558.3L1056 556.4L1072 553.8L1088 550.6L1104 546.8L1120 542.6L1136 538.1L1152 533.3L1168 528.5L1184 523.7L1200 519.1L1216 514.8L1232 511L1248 507.8L1264 505.2L1280 503.4L1296 502.4L1312 502.4L1328 503.2L1344 505L1360 507.7L1376 511.3L1392 515.7L1408 520.8L1424 526.5L1440 532.8L1456 539.4V602ZM812.1 576V536H812.1A29.9 29.9 0 0 1 871.9 536H871.9V576ZM840.6 508.4V494.6H843.4V508.4ZM786.8 467L790.9 490V576H782.7V490ZM897.2 467L901.3 490V576H893.1V490ZM1243.3 562V522H1243.3A18.7 18.7 0 0 1 1280.7 522H1280.7V562ZM1261.1 504.7V496.1H1262.9V504.7ZM1227.4 478.8L1230 493.2V562H1224.8V493.2ZM1296.6 478.8L1299.2 493.2V562H1294V493.2Z"/>
+<path fill="var(--near)" d="M0 602L0 564.3L16 567.8L32 571.6L48 575.4L64 579.2L80 582.5L96 585.3L112 587.3L128 588.3L144 588.3L160 587.2L176 585L192 581.8L208 577.7L224 572.8L240 567.4L256 561.8L272 556.1L288 550.7L304 545.9L320 541.7L336 538.6L352 536.5L368 535.7L384 536.2L400 537.9L416 540.8L432 544.8L448 549.6L464 555L480 560.9L496 566.8L512 572.6L528 578L544 582.7L560 586.5L576 589.3L592 591L608 591.6L624 591L640 589.3L656 586.7L672 583.3L688 579.4L704 575.1L720 570.8L736 566.6L752 562.8L768 559.6L784 557.1L800 555.5L816 554.7L832 554.9L848 555.9L864 557.7L880 560L896 562.8L912 565.9L928 568.9L944 571.6L960 574L976 575.8L992 576.8L1008 577L1024 576.2L1040 574.7L1056 572.2L1072 569.1L1088 565.5L1104 561.5L1120 557.3L1136 553.3L1152 549.7L1168 546.6L1184 544.3L1200 542.9L1216 542.6L1232 543.4L1248 545.4L1264 548.4L1280 552.4L1296 557.2L1312 562.6L1328 568.3L1344 574.2L1360 579.8L1376 585L1392 589.6L1408 593.2L1424 595.7L1440 597L1456 597.1V602Z"/>
+<rect y="600" width="1440" height="300" fill="url(#sea)"/>
+<g class="glints" fill="var(--glint)"><rect x="990" y="614" width="112" height="5" rx="2.5"/><rect x="967" y="638" width="104" height="5" rx="2.5"/><rect x="998" y="662" width="96" height="5" rx="2.5"/><rect x="975" y="686" width="88" height="5" rx="2.5"/><rect x="1006" y="710" width="80" height="5" rx="2.5"/><rect x="983" y="734" width="72" height="5" rx="2.5"/><rect x="1014" y="758" width="64" height="5" rx="2.5"/><rect x="991" y="782" width="56" height="5" rx="2.5"/><rect x="1022" y="806" width="48" height="5" rx="2.5"/><rect x="999" y="830" width="40" height="5" rx="2.5"/><rect x="1030" y="854" width="32" height="5" rx="2.5"/></g>
+<g fill="var(--far)"><path d="M1128 622q34-16 84 0z" fill="var(--ink-hull)"/><path d="M1154 616v-34h28v34zM1158 582v-16h20v16zM1154 566l14-22 14 22z" fill="var(--boat)"/><path d="M1167 544v-16h2v16z" fill="var(--boat)"/><path d="M1163 592h10v10h-10z" fill="var(--lit)"/></g>
+</g>
+<g id="boat">
+<path fill="var(--boat)" d="M-78-6h152v24H-78zM-54-26h100v20H-54z"/>
+<path fill="#FF4F1F" d="M-9-60H11v34H-9z"/><path fill="#16181D" d="M-9-60H11v8H-9z"/>
+<path fill="var(--ink-hull)" d="M-96 16H96L78 42H-82z"/>
+<path fill="var(--lit)" d="M-66 1h12v9h-12zM-43 1h12v9h-12zM-20 1h12v9h-12zM3 1h12v9h-12zM26 1h12v9h-12zM49 1h12v9h-12zM-44-20h10v7h-10zM-22-20h10v7h-10zM22-20h10v7h-10z"/>
+<path d="M-104 45h60M-20 48h86" stroke="var(--glint)" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="gulls" fill="none" stroke="var(--gull)" stroke-width="3.4" stroke-linecap="round">
+<path d="M880 306q11-7 20 6q9-13 20-6"/><path d="M936 276q8-5 14 4q6-9 14-4"/><path d="M992 318q9-6 16 5q7-11 16-5"/></g>
+</defs></svg>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+
+<header class="bar">
+<a class="home" href="#top"><svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><g class="lc"><use href="#b20"/><use href="#b20" transform="translate(240 0) scale(-1 1)"/><use href="#b20" transform="translate(0 240) scale(1 -1)"/><use href="#b20" transform="translate(240 240) scale(-1 -1)"/></g><rect class="ls" x="101" y="101" width="80" height="80" rx="11"/></svg><b>Karecik</b></a>
+<nav aria-label="Page" data-a="nav"><a href="#mark" data-i="n1">Features</a><a href="#keys" data-i="n2">Shortcuts</a><a href="#privacy" data-i="n3">Privacy</a><a href="https://github.com/gorlev/Karecik" data-i="n4">Source</a></nav>
+<div class="lang" role="group" aria-label="Language" data-a="lang"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button></div>
+<a class="get" href="#download" data-i="n5">Download</a>
+<time class="clock" aria-hidden="true">9:41</time>
+</header>
+
+<div class="frame" aria-hidden="true"><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><b></b></div>
+
+<main id="main">
+<section class="hero" id="top">
+<svg class="scene" viewBox="0 -84 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sky-part"/><use class="sun" href="#sun-part"/><use href="#land-part"/><g class="gulls"><use href="#gulls"/></g><g class="ferry"><g class="flip"><use href="#boat"/></g></g></svg>
+<div class="files" aria-hidden="true">
+<figure><svg viewBox="0 0 72 60"><path d="M4 6a5 5 0 0 1 5-5h20l7 8h27a5 5 0 0 1 5 5v8H4z" fill="#3D8FD9"/><rect x="4" y="14" width="64" height="45" rx="6" fill="#62AEEF"/></svg><figcaption data-i="f1">Trips</figcaption></figure>
+<figure><svg viewBox="0 0 72 60"><path d="M20 0h24l14 14v40a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z" fill="#fff"/><path d="M24 22h24M24 31h24M24 40h13" stroke="#B9C0CA" stroke-width="3" stroke-linecap="round"/></svg><figcaption data-i="f2">Notes.txt</figcaption></figure>
+</div>
+<div class="pitch">
+<div class="mark" data-frame="logo"><svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><g class="lc"><use href="#b20"/><use href="#b20" transform="translate(240 0) scale(-1 1)"/><use href="#b20" transform="translate(0 240) scale(1 -1)"/><use href="#b20" transform="translate(240 240) scale(-1 -1)"/></g><rect class="ls" x="101" y="101" width="80" height="80" rx="11"/></svg></div>
+<h1 data-i="h1">A little frame for everything on your screen.</h1>
+<p class="lead" data-i="lead">Karecik is a small, fast screenshot app for macOS. It is free, open source, and keeps your screen to itself.</p>
+<p class="cta"><a class="pill" data-box draggable="false" href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-AppleSilicon.dmg"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v9M5 8.5 9 12.500l4-4M4 15.500h10"/></svg><span data-i="dl">Download for Apple silicon</span></a><a class="pill two" data-box draggable="false" href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-Intel.dmg"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v9M5 8.5 9 12.500l4-4M4 15.500h10"/></svg><span data-i="dl2">Download for Intel</span></a></p>
+<p class="fine" data-i="fine">macOS 14 or later. <a href="#which" draggable="false">Which one is my Mac?</a></p>
+</div>
+<div class="try"><button type="button" id="shoot"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6V4.5a2 2 0 0 1 2-2H6M12 2.5h1.500a2 2 0 0 1 2 2V6M15.5 12v1.500a2 2 0 0 1-2 2H12M6 15.500H4.500a2 2 0 0 1-2-2V12"/></svg><span data-i="try">Take a screenshot</span></button><span class="hint" data-i="hint">or drag anywhere on this picture</span></div>
+<div class="veil" hidden><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><output class="size">0 × 0</output></div>
+<div class="ghost" aria-hidden="true" hidden><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i></div>
+<svg class="pointer" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v21l5-4.5 3.5 8 4-1.8-3.5-7.7H18z" fill="#16181D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+<div class="cross" aria-hidden="true" hidden><i></i><i></i></div>
+<div class="loupe" aria-hidden="true" hidden><canvas width="224" height="224"></canvas><span><i></i><b>#FFFFFF</b></span></div>
+<p class="help" role="status"></p>
+<div class="flash" aria-hidden="true"></div>
+</section>
+
+<section class="hide wrap" id="mark">
+<div class="say"><h2 data-frame data-i="hh">Hide it before you send it</h2>
+<p data-i="hp">Karecik finds emails, phone and card numbers, IBANs, IP addresses and keys for you. Pixelate, blur, erase or cover them.</p>
+<p class="act"><button type="button" class="pill" id="hideall" aria-pressed="false" data-i="hb">Hide Sensitive Info</button><span class="found" role="status" data-i="hs">Or press them one by one.</span></p>
+</div>
+<div class="mail"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<h3 data-i="m0">Good morning, Melisa</h3>
+<p><span data-i="m1">Here are the details you asked for. You can write to</span> <button type="button" class="secret" data-kind="email">selin@orchard.example</button> <span data-i="m2">or call</span> <button type="button" class="secret" data-kind="phone">+90 500 000 00 00</button><span data-i="m2b">.</span></p>
+<dl><div><dt data-i="m3">Card</dt><dd><button type="button" class="secret" data-kind="card">4242 4242 4242 4242</button></dd></div><div><dt>IBAN</dt><dd><button type="button" class="secret" data-kind="iban">TR33 0006 1005 1978 6457 8413 26</button></dd></div><div><dt data-i="m4">Server</dt><dd><button type="button" class="secret" data-kind="ip">192.0.2.44</button></dd></div><div><dt data-i="m5">Key</dt><dd><button type="button" class="secret" data-kind="key">key_7f3a91c0d2e8</button></dd></div></dl>
+<p data-i="m6">Apricots are three days ahead of last year.</p>
+</div>
+</section>
+
+<section class="edit wrap" id="editor">
+<div class="say row"><h2 data-frame data-i="eh">Point at the thing you mean</h2>
+<p data-i="ep">Drag to draw an arrow, tap to drop numbered steps, then pick a backdrop. In the app your edits stay editable.</p></div>
+<div class="desk">
+<div class="bd ember on"></div><div class="bd bosphorus"></div><div class="bd tulip"></div><div class="bd olive"></div><div class="bd fog"></div><div class="bd night"></div><div class="bd apricot"></div><div class="bd mint"></div>
+<div class="shot" tabindex="0" role="application" aria-label="Picture to draw on. Arrow keys move the point, Return draws." data-a="shot"><svg class="pic" viewBox="700 236 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art"/><use href="#gulls"/><use href="#boat" x="930" y="596"/></svg><svg class="ink" viewBox="0 0 1000 625" aria-hidden="true"><path class="ar" d="M845.0 92.6L833.8 106.9L822.2 120.5L810.2 133.3L797.8 145.4L785.0 156.6L771.8 167.0L758.2 176.7L744.3 185.6L729.9 193.8L715.2 201.2L700.1 207.9L684.5 213.8L668.6 219.0L652.3 223.5L646.8 204.3L600.0 250.0L666.3 271.9L660.8 252.7L678.1 246.5L694.8 239.6L711.1 232.0L726.8 223.5L742.0 214.4L756.7 204.5L770.8 193.9L784.4 182.5L797.5 170.4L810.0 157.6L822.0 144.1L833.5 129.9L844.5 115.0L855.0 99.4Z"/><g class="st" transform="translate(222 352)"><circle r="24"/><text y="9">1</text></g><g class="st" transform="translate(470 500)"><circle r="24"/><text y="9">2</text></g></svg><i class="spot" aria-hidden="true"></i></div>
+</div>
+<div class="tools">
+<span class="grp" role="group" aria-label="Tool" data-a="tool"><button type="button" aria-pressed="true" data-tool="arrow" aria-label="Arrow (A)" title="Arrow (A)" data-a="ta"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M7 4h7v7"/></svg></button><button type="button" aria-pressed="false" data-tool="step" aria-label="Step counter (N)" title="Step counter (N)" data-a="ts"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M7.6 7.2 9.3 6v6"/></svg></button><button type="button" aria-pressed="false" data-tool="pen" aria-label="Highlighter (H)" title="Highlighter (H)" data-a="th"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="m10.5 3.5 4 4-6 6H5v-3.500zM3 16h12"/></svg></button><button type="button" id="undo" aria-label="Undo" title="Undo" data-a="tu"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 3 7l3.5 3.500M3 7h7a4 4 0 0 1 0 8H7"/></svg></button></span>
+<span class="grp sw" role="group" aria-label="Backdrop" data-a="tb"><button type="button" aria-pressed="false" data-bd="none" aria-label="No backdrop" title="No backdrop" data-a="b_none"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 14 10-10"/></svg></button><button type="button" class="ember" aria-pressed="true" data-bd="ember" aria-label="Ember" title="Ember" data-a="b_ember"></button><button type="button" class="bosphorus" aria-pressed="false" data-bd="bosphorus" aria-label="Bosphorus" title="Bosphorus" data-a="b_bosphorus"></button><button type="button" class="tulip" aria-pressed="false" data-bd="tulip" aria-label="Tulip" title="Tulip" data-a="b_tulip"></button><button type="button" class="olive" aria-pressed="false" data-bd="olive" aria-label="Olive" title="Olive" data-a="b_olive"></button><button type="button" class="fog" aria-pressed="false" data-bd="fog" aria-label="Fog" title="Fog" data-a="b_fog"></button><button type="button" class="night" aria-pressed="false" data-bd="night" aria-label="Night" title="Night" data-a="b_night"></button><button type="button" class="apricot" aria-pressed="false" data-bd="apricot" aria-label="Apricot" title="Apricot" data-a="b_apricot"></button><button type="button" class="mint" aria-pressed="false" data-bd="mint" aria-label="Mint" title="Mint" data-a="b_mint"></button></span>
+</div>
+</section>
+
+<section class="long wrap" id="scrolling">
+<div class="say"><h2 data-frame data-i="sh">Too tall for the screen? Keep going</h2>
+<p data-i="sp">Scroll by hand, or let Karecik scroll for you. It joins the pieces into one tall picture.</p>
+<p class="act"><button type="button" class="pill" id="auto" data-i="sb">Scroll for me</button></p></div>
+<div class="reel">
+<div class="browser"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="view" tabindex="0" role="region" aria-label="A tall page. Scroll it." data-a="view"><svg viewBox="0 0 420 1800" aria-hidden="true"><g id="deep">
+<rect width="420" height="1800" fill="#0A1A33"/><rect width="420" height="331" fill="url(#dsky)"/><rect y="330" width="420" height="1470" fill="url(#dsea)"/>
+<g fill="#16181D"><text x="28" y="74" class="dh" data-i="d1">What is under the ferry?</text><text x="28" y="102" class="dt" data-i="d2">A page taller than your screen</text></g>
+<g fill="none" stroke="#2C5561" stroke-width="3" stroke-linecap="round"><path d="M290 160q11-7 20 6 9-13 20-6"/><path d="M340 196q8-5 14 4 6-9 14-4"/></g>
+<g style="--boat:#fff;--ink-hull:#16181D;--lit:#3C6C7C;--glint:rgba(255,255,255,.6)"><use href="#boat" x="190" y="300"/></g>
+<g fill="#fff"><text x="28" y="470" class="dh" data-i="d3">Mostly water</text><text x="28" y="498" class="dt" data-i="d4">Then a little more water</text>
+<g opacity=".35"><circle cx="330" cy="440" r="7"/><circle cx="346" cy="490" r="4"/><circle cx="322" cy="530" r="5"/></g>
+<path transform="translate(40 640) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(110 647) scale(0.89)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(152 654) scale(0.98)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(222 640) scale(1.07)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(264 647) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(334 654) scale(0.89)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(49 672) scale(0.98)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(119 679) scale(1.07)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(161 686) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(231 672) scale(0.89)" fill="#FF4F1F" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(273 679) scale(0.98)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(343 686) scale(1.07)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(58 704) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(128 711) scale(0.89)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(170 718) scale(0.98)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(240 704) scale(1.07)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(282 711) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(352 718) scale(0.89)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(67 736) scale(0.98)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(137 743) scale(1.07)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(179 750) scale(0.80)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/><path transform="translate(249 736) scale(0.89)" fill="#BFE4EA" d="M0 0q14-12 30 0l9-7v14l-9-7q-16 12-30 0z"/>
+<text x="28" y="840" class="dh" data-i="d5">Anchovies</text><text x="28" y="868" class="dt" data-i="d6">One of them is not from here</text>
+<g transform="translate(110 980) scale(1)"><path d="M-40 0a40 38 0 0 1 80 0q-10 10-20 0-10 10-20 0-10 10-20 0-10 10-20 0z" fill="#F3D3E6" opacity=".85"/><path d="M-24 8q-10 26 2 48t-4 40M-6 8q8 28-2 52t4 44M12 8q-8 24 4 46t-4 36M26 8q10 20 0 44" fill="none" stroke="#F3D3E6" stroke-width="4" stroke-linecap="round" opacity=".6"/></g><g transform="translate(290 1060) scale(1.3)"><path d="M-40 0a40 38 0 0 1 80 0q-10 10-20 0-10 10-20 0-10 10-20 0-10 10-20 0z" fill="#F3D3E6" opacity=".85"/><path d="M-24 8q-10 26 2 48t-4 40M-6 8q8 28-2 52t4 44M12 8q-8 24 4 46t-4 36M26 8q10 20 0 44" fill="none" stroke="#F3D3E6" stroke-width="4" stroke-linecap="round" opacity=".6"/></g><g transform="translate(180 1160) scale(0.6)"><path d="M-40 0a40 38 0 0 1 80 0q-10 10-20 0-10 10-20 0-10 10-20 0-10 10-20 0z" fill="#F3D3E6" opacity=".85"/><path d="M-24 8q-10 26 2 48t-4 40M-6 8q8 28-2 52t4 44M12 8q-8 24 4 46t-4 36M26 8q10 20 0 44" fill="none" stroke="#F3D3E6" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
+<text x="28" y="1320" class="dh" data-i="d7">Jellyfish</text><text x="28" y="1348" class="dt" data-i="d8">Not in a hurry</text>
+<text x="28" y="1470" class="dh" data-i="d9">The bottom</text><text x="28" y="1498" class="dt" data-i="d10">And somebody’s jar</text></g>
+<path d="M0 1690q60-40 130-22t140-6 150-14v152H0z" fill="#3B4A5E"/>
+<g transform="translate(300 1650) rotate(62)" fill="#C2714A"><path d="M-22-60h44v10l-8 10q34 18 26 62-8 40-40 70-32-30-40-70-8-44 26-62l-8-10z"/><path d="M-20-44q-34 4-26 44M20-44q34 4 26 44" fill="none" stroke="#C2714A" stroke-width="8"/></g>
+<path d="M0 1735q90-30 190-10t230-20v95H0z" fill="#2A3648"/>
+<path d="M60 1742q-10-50 6-90t-4-76M86 1740q12-40 0-78t8-62M36 1745q-14-34-4-72" fill="none" stroke="#3F8F78" stroke-width="9" stroke-linecap="round"/>
+</g></svg></div></div>
+<div class="roll" aria-hidden="true"><div class="paper"><svg viewBox="0 0 420 1800"><use href="#deep"/></svg></div><p class="px"><b>1800</b> px</p></div>
+</div>
+</section>
+
+<section class="find wrap" id="library">
+<div class="say row"><h2 data-frame data-i="lh">Find it by the words inside</h2>
+<p data-i="lp">Every capture goes to a library on your Mac. Karecik reads the text in it, so you can search for what you remember.</p></div>
+<div class="lib">
+<div class="libbar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><b data-i="lb">Library</b>
+<label class="search"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 3.5 3.5"/></svg><input type="search" id="q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search text" aria-label="Search text" data-a="q" data-p="q"></label></div>
+<p class="chips"><button type="button" data-i="q1">ferry</button><button type="button" data-i="q2">spacing</button><button type="button">09:45</button><span role="status" class="count"></span></p>
+<div class="grid"><figure><div class="th"><div class="t t-time"><b data-i="t1a">Kadıköy ferry</b><p><span>07:30</span> <span>08:15</span> <span>09:00</span> <span>09:45</span></p><small data-i="t1b">Weekdays, pier 2</small></div></div><figcaption data-i="l1">Ferry timetable</figcaption></figure><figure><div class="th"><div class="t t-chat"><p data-i="t2a">Did you see the new header?</p><p class="me" data-i="t2b">Yes. The spacing looks great now</p></div></div><figcaption data-i="l2">Messages</figcaption></figure><figure><div class="th"><div class="t t-rec"><b data-i="t3a">Receipt</b><p><span data-i="t3b">Simit</span> <i>2</i></p><p><span data-i="t3c">Tea</span> <i>2</i></p><p><span data-i="t3d">Cheese</span> <i>1</i></p><small data-i="t3e">Thank you</small></div></div><figcaption data-i="l3">Receipt</figcaption></figure><figure><div class="th"><div class="t t-code"><code>struct Frame {<br>&nbsp; var spacing = 24<br>&nbsp; var corners = 4<br>}</code></div></div><figcaption data-i="l4">Code</figcaption></figure><figure><div class="th"><div class="t t-note"><b data-i="t5a">Lentil soup</b><p data-i="t5b">Red lentils, onion, carrot. Simmer. Lemon at the end.</p></div></div><figcaption data-i="l5">Recipe</figcaption></figure><figure><div class="th"><div class="t t-pass"><p><b>IST</b> <b>LIS</b></p><small data-i="t6a">Seat 14A, gate opens 09:45</small></div></div><figcaption data-i="l6">Boarding pass</figcaption></figure></div>
+<p class="none" hidden data-i="ln">Nothing has that word. Try another one.</p>
+</div>
+</section>
+
+<section class="keys wrap" id="keys">
+<div class="say"><h2 data-frame data-i="kh">Hold two keys, press a number</h2>
+<p data-i="kp">Try it on your keyboard, or press the keys here. You can change them in Settings.</p>
+<div class="hold"><kbd data-mod="Alt"><i>⌥</i><span>option</span></kbd><kbd data-mod="Shift"><i>⇧</i><span>shift</span></kbd></div>
+</div>
+<div class="mini"><svg viewBox="560 200 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art"/><use href="#gulls"/><g class="sail"><use href="#boat" x="1000" y="600"/></g>
+<rect x="606" y="252" width="250" height="210" rx="13" fill="var(--panel)"/><circle cx="626" cy="271" r="5" fill="#FF5F57"/><circle cx="643" cy="271" r="5" fill="#FEBC2E"/><circle cx="660" cy="271" r="5" fill="#28C840"/><clipPath id="wc"><path d="M606 290h250v160H606z"/></clipPath><g clip-path="url(#wc)"><g class="pg" fill="var(--ink)"><rect x="628" y="300" width="120" height="14" rx="7"/><g opacity=".22"><rect x="628" y="328" width="206" height="8" rx="4"/><rect x="628" y="346" width="180" height="8" rx="4"/><rect x="628" y="446" width="206" height="8" rx="4"/><rect x="628" y="464" width="150" height="8" rx="4"/><rect x="628" y="482" width="196" height="8" rx="4"/><rect x="628" y="554" width="206" height="8" rx="4"/><rect x="628" y="572" width="160" height="8" rx="4"/></g><rect x="628" y="366" width="206" height="66" rx="8" fill="#FF4F1F"/><rect x="628" y="502" width="206" height="40" rx="8" fill="#FFB36B"/></g></g>
+<g transform="translate(1214 250)"><path d="M12 0h38l20 20v62a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff"/><text x="37" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#16181D" data-i="hey">Hello</text></g></svg>
+<div class="pick" aria-hidden="true"><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><i><svg viewBox="0 0 91 91" aria-hidden="true"><use href="#bracket"/></svg></i><span class="rec"></span></div><div class="flash"></div><p role="status" id="keysay"></p></div>
+<ol class="caps"><li><button type="button" data-key="1"><kbd>1</kbd><span data-i="k1">Repeat the last area</span></button></li><li><button type="button" data-key="2"><kbd>2</kbd><span data-i="k2">Copy text or a QR code</span></button></li><li><button type="button" data-key="3"><kbd>3</kbd><span data-i="k3">Screen</span></button></li><li><button type="button" data-key="4"><kbd>4</kbd><span data-i="k4">Area</span></button></li><li><button type="button" data-key="5"><kbd>5</kbd><span data-i="k5">Window</span></button></li><li><button type="button" data-key="6"><kbd>6</kbd><span data-i="k6">Scrolling capture</span></button></li><li><button type="button" data-key="7"><kbd>7</kbd><span data-i="k7">Record</span></button></li></ol>
+</section>
+
+<section class="more wrap" id="more">
+<div class="say"><h2 data-frame data-i="oh">It does these too</h2></div>
+<ul>
+<li data-i="o1"><b>Record</b> MP4 or GIF, with click rings, microphone and system sound. Sound needs MP4.</li>
+<li data-i="o2"><b>Read</b> text or a QR code straight from the screen. Pick a color and see its contrast.</li>
+<li data-i="o3"><b>Pin</b> a capture above other windows, or drag it into any app.</li>
+<li data-i="o4"><b>Cut</b> a strip out of the middle and the rest closes up.</li>
+<li data-i="o5"><b>Upload</b> to your own S3-compatible bucket or server. Off until you set it up.</li>
+<li data-i="o6"><b>Automate</b> with links such as <code>karecik://capture/area</code></li>
+</ul>
+<figure class="real"><picture><source media="(prefers-color-scheme: dark)" srcset="img/editor-en-dark.webp"><img src="img/editor-en-light.webp" width="1600" height="1071" loading="lazy" alt="The Karecik editor with an arrow, two numbered steps, a highlight and hidden details on a screenshot" data-alt="real"></picture></figure>
+<p class="langs"><span data-i="ol">The app speaks</span> <span lang="en">English</span>, <span lang="tr">Türkçe</span>, <span lang="de">Deutsch</span>, <span lang="fr">Français</span>, <span lang="es">Español</span>, <span lang="it">Italiano</span>, <span lang="pt-BR">Português (Brasil)</span>, <span lang="ja">日本語</span>, <span lang="ko">한국어</span>, <span lang="zh-Hans">简体中文</span>.</p>
+</section>
+
+<section class="priv wrap" id="privacy">
+<div class="say"><h2 data-frame data-i="ph">Your screenshots stay on your Mac</h2>
+<p data-i="pp">A screenshot app can see everything you do. So the rules are strict, and you can check them.</p></div>
+<ul>
+<li data-i="p1">No network connections, unless you set up upload to your own storage. <a href="https://github.com/gorlev/Karecik/blob/main/tools/check-network.sh">A script</a> checks the code for this.</li>
+<li data-i="p2">No analytics, crash reports, accounts or update pings.</li>
+<li data-i="p3">No third-party code. Only Apple frameworks.</li>
+<li data-i="p4">Exported blur and pixelation change the pixels and cannot be lifted off. The library keeps the original, so share exports, not library folders.</li>
+</ul>
+<p class="self"><span data-i="ps">This page keeps the same promise: no cookies, no analytics, nothing from other sites.</span> <span class="count2"></span> <a href="https://github.com/gorlev/Karecik/blob/main/SECURITY.md" data-i="pl">Read the full security notes</a></p>
+</section>
+
+<section class="end" id="download">
+<div class="wrap">
+<div class="mark" data-frame="logo"><svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><g class="lc"><use href="#b20"/><use href="#b20" transform="translate(240 0) scale(-1 1)"/><use href="#b20" transform="translate(0 240) scale(1 -1)"/><use href="#b20" transform="translate(240 240) scale(-1 -1)"/></g><rect class="ls" x="101" y="101" width="80" height="80" rx="11"/></svg></div>
+<h2 data-i="gh">Get Karecik</h2>
+<p class="lead" data-i="gp">Free. macOS 14 or later.</p>
+<p class="cta"><a class="pill" href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-AppleSilicon.dmg"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v9M5 8.5 9 12.500l4-4M4 15.500h10"/></svg><span data-i="dl">Download for Apple silicon</span></a><a class="pill two" href="https://github.com/gorlev/Karecik/releases/latest/download/Karecik-Intel.dmg"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v9M5 8.5 9 12.500l4-4M4 15.500h10"/></svg><span data-i="dl2">Download for Intel</span></a></p>
+<p class="which" id="which" data-i="gw">Not sure? Open Apple menu &gt; About This Mac. If it says Chip, you have Apple silicon. If it says Processor, you have Intel.</p>
+<p class="src"><a href="https://github.com/gorlev/Karecik#install" data-i="gs">Or build it from source</a></p>
+<div class="first"><h3 data-i="g0">The first time you open it</h3>
+<p data-i="g1">The download is not notarized by Apple, so macOS blocks the first launch. You allow it once:</p>
+<ol><li data-i="g2">Open Karecik and close the warning.</li><li data-i="g3">Go to System Settings &gt; Privacy &amp; Security.</li><li data-i="g4">Scroll down and press Open Anyway.</li></ol></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><p data-i="z1"><i>karecik</i> (kah-reh-jeek), Turkish: little frame. Made by Gorlev.</p>
+<p data-i="z2">Free software under the <a href="https://github.com/gorlev/Karecik/blob/main/LICENSE">GNU GPL v3</a>. <a href="https://github.com/gorlev/Karecik">Source code</a>. The name and logo are not part of the license: see the <a href="https://github.com/gorlev/Karecik/blob/main/TRADEMARK.md">trademark note</a>.</p></footer>
+<div class="cards" role="region" aria-label="Your captures" data-a="cards"></div>
+</body>
+</html>
