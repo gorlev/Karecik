@@ -13,6 +13,8 @@ final class OverlaySession {
     private(set) var surfaces: [Surface] = []
     private var continuation: CheckedContinuation<OverlayResult?, Never>?
     private var finished = false
+    /// Works while another app still has the keyboard, so the overlay can always be left.
+    private var escape: EscapeKey?
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
 
     // Input state, used by OverlaySession+Input.
@@ -51,6 +53,8 @@ final class OverlaySession {
         guard let continuation else { return }
         self.continuation = nil
         feed.stop()
+        escape?.stop()
+        escape = nil
         observers.forEach { $0.0.removeObserver($0.1) }
         observers = []
         for surface in surfaces {
@@ -71,6 +75,7 @@ final class OverlaySession {
             return Surface(display: display, panel: OverlayPanel(frame: display.geometry.frame, content: view), view: view)
         }
         guard !surfaces.isEmpty else { finish(nil); return }
+        escape = EscapeKey { [weak self] in self?.cancel() }
         HintCounter.count()
         update()
         for surface in surfaces {

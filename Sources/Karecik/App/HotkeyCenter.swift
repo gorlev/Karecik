@@ -57,6 +57,8 @@ final class HotkeyCenter {
             var id = EventHotKeyID()
             GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil,
                               MemoryLayout<EventHotKeyID>.size, nil, &id)
+            // Escape during a capture is registered elsewhere, with its own signature.
+            guard id.signature == HotkeyCenter.signature else { return OSStatus(eventNotHandledErr) }
             let index = Int(id.id)
             MainActor.assumeIsolated {
                 guard AppAction.allCases.indices.contains(index) else { return }
