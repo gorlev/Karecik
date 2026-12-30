@@ -146,7 +146,9 @@ final class PreviewThumbnail {
         guard seconds > 0 else { return }
         timer = Task {
             try? await Task.sleep(for: .seconds(seconds))
-            if !Task.isCancelled { dismiss() }
+            guard !Task.isCancelled else { return }
+            // The card may be on its way into another app.
+            if NSEvent.pressedMouseButtons != 0 { startTimer() } else { dismiss() }
         }
     }
 

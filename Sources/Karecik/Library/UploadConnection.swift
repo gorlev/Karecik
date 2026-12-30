@@ -13,9 +13,10 @@ enum UploadConnection {
     }
 }
 
+/// A redirect may not send the picture to a server the user did not enter.
 private final class SecureRedirects: NSObject, URLSessionTaskDelegate {
     nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                                 newRequest request: URLRequest) async -> URLRequest? {
-        request.url?.scheme == "https" ? request : nil
+        request.url?.scheme == "https" && request.url?.host == task.originalRequest?.url?.host ? request : nil
     }
 }
