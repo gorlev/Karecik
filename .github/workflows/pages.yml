@@ -2,19 +2,31 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "tools/build-site.mjs", ".github/workflows/pages.yml"]
+    paths: ["site/**", "tools/*-site.mjs", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["site/**", "tools/*-site.mjs", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every language is complete
+        run: tools/check-site.mjs
+      - run: tools/build-site.mjs
   deploy:
-    # Skipped until Pages is turned on in the repository settings.
-    if: github.event.repository.has_pages
+    needs: check
+    # Skipped for pull requests, and until Pages is turned on in the repository settings.
+    if: github.event_name != 'pull_request' && github.event.repository.has_pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

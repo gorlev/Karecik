@@ -2,27 +2,25 @@ name: CI
 on:
   push:
     branches: [main]
+    # The website is checked by its own workflow and needs no Mac.
+    paths-ignore: ["site/**", "tools/*-site.mjs", ".github/workflows/pages.yml"]
   pull_request:
+    paths-ignore: ["site/**", "tools/*-site.mjs", ".github/workflows/pages.yml"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  test:
+  # One job, because free Macs are scarce and a job that finds none counts as failed.
+  app:
     runs-on: macos-26
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - run: swift test
-  app:
-    runs-on: macos-26
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v5
       - run: ./build.sh
       - name: No network code outside upload
         run: tools/check-network.sh
       - name: Every language is complete
         run: tools/check-strings.sh
-      - name: The website is complete in every language
-        run: tools/check-site.mjs
       - name: The changelog covers this version
         run: tools/release-notes.sh > /dev/null
