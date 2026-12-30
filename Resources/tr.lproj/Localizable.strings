@@ -630,3 +630,6 @@
 /* Color contrast */
 "Fail" = "Yetersiz";
 "AA large" = "AA büyük";
+
+"Could not copy" = "Kopyalanamadı";
+"Could not make a GIF, saved as a video" = "GIF yapılamadı, video olarak kaydedildi";
