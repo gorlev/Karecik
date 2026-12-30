@@ -35,7 +35,7 @@ struct EditorToolbar: View {
                 Text("Copy").font(.system(size: 13, weight: .semibold))
                     .padding(.horizontal, 13).frame(height: 30)
                     .foregroundStyle(Color(nsColor: .windowBackgroundColor))
-                    .background(.primary, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .background(Color.primary, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                     .contentShape(Rectangle())
             }
             .buttonStyle(PressStyle()).help(Text("Copy the picture (⌘C)"))
