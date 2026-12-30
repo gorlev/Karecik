@@ -1,0 +1,12 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you did, what you expected, what you saw. Remove private content from screenshots." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Karecik and macOS version, placeholder: "0.1.0, macOS 26.1" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Displays, placeholder: "Built-in Retina + 27 inch 1x on the left" }
