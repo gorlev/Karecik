@@ -2,7 +2,7 @@
 # Builds Karecik.app.
 #
 #   ./build.sh                 release build into dist/
-#   ./build.sh --install       also copy it to ~/Applications
+#   ./build.sh --install       also copy it to /Applications if it is there, else ~/Applications
 #   ./build.sh --open          install, quit the running copy, open the new one
 #   ./build.sh --debug         debug configuration
 #   ./build.sh --arm64         for Apple silicon only (--x86_64 for Intel)
@@ -57,10 +57,12 @@ echo "built $app $version"
 
 if (( install )); then
   (( open )) && { osascript -e "quit app \"$name\"" >/dev/null 2>&1 || true; sleep 0.5; }
-  mkdir -p ~/Applications
-  rm -rf ~/Applications/$name.app
-  cp -R "$app" ~/Applications/
-  echo "installed ~/Applications/$name.app"
-  (( open )) && open ~/Applications/$name.app
+  # Over the copy that is already there, so there is never a second one.
+  folder=~/Applications; [[ -d /Applications/$name.app ]] && folder=/Applications
+  mkdir -p $folder
+  rm -rf $folder/$name.app
+  ditto "$app" $folder/$name.app
+  echo "installed $folder/$name.app"
+  (( open )) && open $folder/$name.app
 fi
 exit 0

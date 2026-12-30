@@ -110,6 +110,9 @@ final class SettingsController {
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
         window.toolbar = NSToolbar(identifier: "settings")
         window.toolbarStyle = .unified
+        // macOS starts its title strip a few pixels left of the sidebar's edge. SettingsContent draws one that fits.
+        window.titlebarAppearsTransparent = true
+        window.titlebarSeparatorStyle = .none
         window.isReleasedWhenClosed = false
         window.setContentSize(size)
         window.contentMinSize = CGSize(width: size.width, height: 420)
@@ -137,6 +140,9 @@ private struct SettingsContent: View {
     var model: SettingsModel
     var body: some View {
         SettingsPane(tab: model.tab).id(model.tab)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Divider().background(Color(nsColor: .windowBackgroundColor), ignoresSafeAreaEdges: .top)
+            }
             .onChange(of: model.tab) { SettingsController.window?.title = model.tab.title }
     }
 }
