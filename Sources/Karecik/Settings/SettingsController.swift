@@ -21,14 +21,26 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
-        case .general: "gearshape"
+        case .general: "gearshape.fill"
         case .capture: "camera.viewfinder"
-        case .saving: "folder"
-        case .shortcuts: "keyboard"
+        case .saving: "folder.fill"
+        case .shortcuts: "command"
         case .textAndRecording: "text.viewfinder"
         case .upload: "icloud.and.arrow.up"
-        case .privacy: "hand.raised"
-        case .about: "info.circle"
+        case .privacy: "hand.raised.fill"
+        case .about: "info"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .general, .about: Color(red: 0.52, green: 0.54, blue: 0.58)
+        case .capture: Theme.ember
+        case .saving: Color(red: 0.16, green: 0.52, blue: 0.93)
+        case .shortcuts: Color(red: 0.27, green: 0.29, blue: 0.34)
+        case .textAndRecording: Color(red: 0.89, green: 0.2, blue: 0.36)
+        case .upload: Color(red: 0.1, green: 0.62, blue: 0.62)
+        case .privacy: Color(red: 0.2, green: 0.66, blue: 0.36)
         }
     }
 }

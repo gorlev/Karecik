@@ -114,7 +114,7 @@ private struct FilenameBuilder: View {
                     .fontWeight(.medium).lineLimit(1).truncationMode(.middle).textSelection(.enabled)
                 Spacer(minLength: 0)
                 if template != AppSettings.standardFilenameTemplate {
-                    Button("Reset") { template = AppSettings.standardFilenameTemplate }.buttonStyle(.link)
+                    Button("Reset") { template = AppSettings.standardFilenameTemplate }.buttonStyle(.plain).foregroundStyle(Theme.ember)
                 }
             }
         }
