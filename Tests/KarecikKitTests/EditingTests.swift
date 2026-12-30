@@ -7,8 +7,8 @@ private func close(_ a: CGPoint, _ b: CGPoint, _ e: CGFloat = 0.6) -> Bool { abs
 
 @Suite struct ViewportTests {
     let content = CGRect(x: 0, y: 0, width: 2000, height: 1000)
-    var view: Viewport {
-        var v = Viewport()
+    var view: KarecikKit.Viewport {
+        var v = KarecikKit.Viewport()
         v.size = CGSize(width: 1000, height: 800)
         v.insets = .init(top: 40, bottom: 100)
         return v
@@ -43,15 +43,15 @@ private func close(_ a: CGPoint, _ b: CGPoint, _ e: CGFloat = 0.6) -> Bool { abs
     }
     @Test func interpolationEndsMatch() {
         let a = view.fitted(content, limit: 1), b = a.zoomed(to: 3, at: CGPoint(x: 100, y: 100))
-        #expect(close(Viewport.interpolate(a, b, 0).center, a.center))
-        #expect(Viewport.interpolate(a, b, 1) == b)
+        #expect(close(KarecikKit.Viewport.interpolate(a, b, 0).center, a.center))
+        #expect(KarecikKit.Viewport.interpolate(a, b, 1) == b)
         let anchor = CGPoint(x: 100, y: 100)
-        #expect(close(Viewport.interpolate(a, b, 0.4).toImage(anchor), a.toImage(anchor), 1.5))
+        #expect(close(KarecikKit.Viewport.interpolate(a, b, 0.4).toImage(anchor), a.toImage(anchor), 1.5))
     }
     @Test func steps() {
-        #expect(Viewport.step(from: 1, up: true) == 1.5)
-        #expect(Viewport.step(from: 1, up: false) == 0.75)
-        #expect(Viewport.step(from: 0.8, up: true) == 1)
+        #expect(KarecikKit.Viewport.step(from: 1, up: true) == 1.5)
+        #expect(KarecikKit.Viewport.step(from: 1, up: false) == 0.75)
+        #expect(KarecikKit.Viewport.step(from: 0.8, up: true) == 1)
     }
 }
 
