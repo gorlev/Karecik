@@ -10,7 +10,7 @@ extension CaptureService {
         func readout(_ state: OverlayState, named: Bool = false) -> OverlayState {
             var state = state
             guard let pixel = state.cursor, let color = SampleDesktop.picture.flatMap({ PixelPicture(image: $0).color(at: pixel) }) else { return state }
-            state.readout = .init(color: color, text: ColorText.string(color, .hex), name: named ? ColorNames.name(for: color) : nil)
+            state.readout = .init(color: color, text: ColorText.string(color, .hex), name: named ? LocalizedName.color(ColorNames.name(for: color)) : nil)
             return state
         }
         func selection(_ rect: CGRect, cursor: CGPoint, anchor: CGPoint, loupe: OverlayState.LoupeSize, hints: Bool = false) -> OverlayState {

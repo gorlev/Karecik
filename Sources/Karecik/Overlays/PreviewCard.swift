@@ -106,7 +106,7 @@ struct PreviewCard<Catcher: View>: View {
             }
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(done || hovered ? .white : Theme.ink)
-            .frame(width: 88, height: 28)
+            .frame(width: 104, height: 28)
             .background(done || hovered ? Theme.ember : .white.opacity(0.95), in: Capsule())
         }
     }

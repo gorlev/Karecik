@@ -104,15 +104,13 @@ private struct FilenameBuilder: View {
                 Text(verbatim: FilenameTemplate.name(template, FilenameTemplate.sampleValues) + "." + ext)
                     .fontWeight(.medium).lineLimit(1).truncationMode(.middle).textSelection(.enabled)
                 Spacer(minLength: 0)
-                if template != Self.standard {
-                    Button("Reset") { template = Self.standard }.buttonStyle(.link)
+                if template != AppSettings.standardFilenameTemplate {
+                    Button("Reset") { template = AppSettings.standardFilenameTemplate }.buttonStyle(.link)
                 }
             }
         }
         .padding(.vertical, Theme.s1)
     }
-
-    private static let standard = "Karecik {date} at {time}"
 
     private func insert(_ text: String) {
         // Clicking a chip leaves the text field focused, so the part lands at the cursor.

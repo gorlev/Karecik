@@ -50,7 +50,7 @@ struct TrimView: View {
     }
 
     private func time(_ seconds: Double) -> String {
-        "\(ScreenRecorder.clock(seconds)).\(Int(seconds * 10) % 10)"
+        "\(ScreenRecorder.clock(seconds))\(Locale.current.decimalSeparator ?? ".")\(Int(seconds * 10) % 10)"
     }
 }
 
