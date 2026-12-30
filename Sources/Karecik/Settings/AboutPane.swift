@@ -16,11 +16,11 @@ struct AboutPane: View {
             Text("“Little frame” in Turkish. A free, open source screenshot app that keeps to itself.")
                 .multilineTextAlignment(.center).frame(width: 320).padding(.top, Theme.s4)
             HStack(spacing: Theme.s2) {
-                Link(destination: AppInfo.repository) { Text("Source on GitHub") }
+                Link(destination: AppInfo.repository) { Text("Source on GitHub").underline() }
                 Text(verbatim: "·").foregroundStyle(.tertiary)
-                Link(destination: AppInfo.repository.appending(path: "blob/main/LICENSE")) { Text("GNU GPL v3") }
+                Link(destination: AppInfo.repository.appending(path: "blob/main/LICENSE")) { Text("GNU GPL v3").underline() }
             }
-            .foregroundStyle(.primary).underline()
+            .foregroundStyle(.primary)
             .padding(.top, 20)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
