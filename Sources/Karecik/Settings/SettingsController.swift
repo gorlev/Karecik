@@ -49,7 +49,7 @@ final class SettingsModel {
 
 final class SettingsController {
     static let sidebarWidth: CGFloat = 200, size = CGSize(width: 760, height: 690)
-    private static var window: NSWindow?
+    fileprivate static var window: NSWindow?
     private static let model = SettingsModel(remembers: true)
 
     static var snapshots: [Snapshot] {
@@ -89,6 +89,7 @@ final class SettingsController {
         if let tab { model.tab = tab }
         let window = window ?? make()
         self.window = window
+        window.title = model.tab.title
         DockPresence.track(window)
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
@@ -101,9 +102,7 @@ final class SettingsController {
         sidebar.maximumThickness = sidebarWidth
         sidebar.canCollapse = false
         split.addSplitViewItem(sidebar)
-        let content = NSHostingController(rootView: SettingsContent(model: model))
-        content.sceneBridgingOptions = .title
-        split.addSplitViewItem(NSSplitViewItem(viewController: content))
+        split.addSplitViewItem(NSSplitViewItem(viewController: NSHostingController(rootView: SettingsContent(model: model))))
 
         let window = SettingsWindow(contentViewController: split)
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
@@ -127,5 +126,8 @@ private final class SettingsWindow: NSWindow {
 
 private struct SettingsContent: View {
     var model: SettingsModel
-    var body: some View { SettingsPane(tab: model.tab).navigationTitle(model.tab.title).id(model.tab) }
+    var body: some View {
+        SettingsPane(tab: model.tab).id(model.tab)
+            .onChange(of: model.tab) { SettingsController.window?.title = model.tab.title }
+    }
 }

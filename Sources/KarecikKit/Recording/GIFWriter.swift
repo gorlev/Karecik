@@ -6,12 +6,13 @@ import UniformTypeIdentifiers
 ///
 /// ImageIO keeps every frame of an animation in memory until the end. Here it encodes one
 /// picture at a time and the blocks are joined on disk, so long recordings stay small in memory.
-/// Only the part of a frame that changed is stored.
+/// Only the part of a frame that changed is stored, and still pixels inside it are transparent.
 public final class GIFWriter {
     private let file: FileHandle
     private let width: Int
     private let height: Int
-    private var previous: [UInt32]?
+    /// What a viewer shows after the last picture.
+    private var shown: [UInt32]?
     /// The last picture waits until its duration is known.
     private var waiting: (body: ImageBlock, start: Double)?
     /// End of the written animation in hundredths of a second, so rounding never adds up.
@@ -33,11 +34,10 @@ public final class GIFWriter {
     /// `pixels` is BGRA without padding, `time` in seconds, both in playing order.
     public func add(_ pixels: [UInt32], at time: Double) throws {
         precondition(pixels.count == width * height)
-        guard let area = changedArea(pixels) else { return }
-        let block = try ImageBlock(pixels: pixels, stride: width, area: area)
+        guard let change = change(to: pixels) else { return }
+        let block = try ImageBlock(pixels: change.pixels, stride: width, area: change.area)
         try flush(until: time)
         waiting = (block, time)
-        previous = pixels
     }
 
     public func finish(at end: Double) throws {
@@ -57,30 +57,43 @@ public final class GIFWriter {
 
     fileprivate static func word(_ value: Int) -> [UInt8] { [UInt8(value & 0xFF), UInt8(value >> 8 & 0xFF)] }
 
-    /// Bounding box of visible changes. nil when nothing changed.
-    private func changedArea(_ pixels: [UInt32]) -> CGRect? {
-        guard let previous else { return CGRect(x: 0, y: 0, width: width, height: height) }
+    /// The visible changes on a clear background, and the box around them. nil when nothing changed.
+    private func change(to pixels: [UInt32]) -> (pixels: [UInt32], area: CGRect)? {
+        guard shown != nil else {
+            shown = pixels
+            return (pixels.map { $0 | Self.opaque }, CGRect(x: 0, y: 0, width: width, height: height))
+        }
         var left = width, right = -1, top = height, bottom = -1
-        previous.withUnsafeBufferPointer { old in
+        var changes = [UInt32](repeating: 0, count: pixels.count)
+        shown!.withUnsafeMutableBufferPointer { old in
             pixels.withUnsafeBufferPointer { new in
-                for y in 0..<height {
-                    let start = y * width
-                    if memcmp(old.baseAddress! + start, new.baseAddress! + start, width * 4) == 0 { continue }
-                    guard let first = (0..<width).first(where: { differs(old[start + $0], new[start + $0]) }) else { continue }
-                    let last = (first..<width).last { differs(old[start + $0], new[start + $0]) } ?? first
-                    left = min(left, first)
-                    right = max(right, last)
-                    top = min(top, y)
-                    bottom = y
+                changes.withUnsafeMutableBufferPointer { out in
+                    for y in 0..<height {
+                        let start = y * width
+                        if memcmp(old.baseAddress! + start, new.baseAddress! + start, width * 4) == 0 { continue }
+                        for x in 0..<width where Self.differs(old[start + x], new[start + x]) {
+                            // Only stored pixels count as shown, so slow fades cannot drift away.
+                            old[start + x] = new[start + x]
+                            out[start + x] = new[start + x] | Self.opaque
+                            left = min(left, x)
+                            right = max(right, x)
+                            top = min(top, y)
+                            bottom = y
+                        }
+                    }
                 }
             }
         }
-        return right < 0 ? nil : CGRect(x: left, y: top, width: right - left + 1, height: bottom - top + 1)
+        return right < 0 ? nil : (changes, CGRect(x: left, y: top, width: right - left + 1, height: bottom - top + 1))
     }
 
+    private static let opaque: UInt32 = 0xFF00_0000
+
     /// Video compression makes still areas shimmer a little. That is not worth storing.
-    private func differs(_ a: UInt32, _ b: UInt32) -> Bool {
-        a != b && [0, 8, 16].contains { abs(Int(a >> $0 & 0xFF) - Int(b >> $0 & 0xFF)) > 6 }
+    @inline(__always) private static func differs(_ a: UInt32, _ b: UInt32) -> Bool {
+        guard a != b else { return false }
+        func far(_ shift: UInt32) -> Bool { abs(Int32(a >> shift & 0xFF) - Int32(b >> shift & 0xFF)) > 6 }
+        return far(0) || far(8) || far(16)
     }
 }
 
@@ -91,11 +104,13 @@ private struct ImageBlock {
     /// log2 of the number of colors, minus one.
     var colorBits: UInt8
     var isInterlaced: Bool
+    /// Index of the clear color.
+    var clear: UInt8?
     /// Minimum code size and LZW sub-blocks.
     var code: Data
 
     init(pixels: [UInt32], stride: Int, area: CGRect) throws {
-        let info = CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        let info = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
         let encoded = NSMutableData()
         guard let provider = CGDataProvider(data: pixels.withUnsafeBytes { Data($0) } as CFData),
               let whole = CGImage(width: stride, height: pixels.count / stride, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: stride * 4,
@@ -125,7 +140,8 @@ private struct ImageBlock {
         colors = Data()
         colorBits = gif[10] & 7
         if gif[10] & 0x80 != 0 { colors = try table(gif[10]) }
-        while at < gif.count, gif[at] == 0x21 {
+        while at + 6 < gif.count, gif[at] == 0x21 {
+            if gif[at + 1] == 0xF9, gif[at + 3] & 1 != 0 { clear = gif[at + 6] }
             at += 2
             skipSubBlocks()
         }
@@ -146,7 +162,7 @@ private struct ImageBlock {
 
     func data(delay: Int) -> Data {
         // Keep this picture on screen, the next one paints over it.
-        var data = Data([0x21, 0xF9, 4, 1 << 2] + GIFWriter.word(delay) + [0, 0, 0x2C])
+        var data = Data([0x21, 0xF9, 4, 1 << 2 | (clear == nil ? 0 : 1)] + GIFWriter.word(delay) + [clear ?? 0, 0, 0x2C])
         for value in [area.minX, area.minY, area.width, area.height] { data.append(contentsOf: GIFWriter.word(Int(value))) }
         data.append(0x80 | (isInterlaced ? 0x40 : 0) | colorBits)
         data.append(colors)
