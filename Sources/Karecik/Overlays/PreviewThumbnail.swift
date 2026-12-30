@@ -39,7 +39,7 @@ final class PreviewThumbnail {
         panel = FloatingPanel(frame: CGRect(x: 0, y: 0, width: size.width + Self.margin * 2, height: size.height + Self.margin * 2))
         panel.level = .statusBar
         panel.hasShadow = false
-        panel.contentView = FirstMouseHostingView(rootView: card)
+        panel.contentView = FirstMouseHostingView(card)
     }
 
     private var card: some View {

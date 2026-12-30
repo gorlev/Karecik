@@ -52,7 +52,7 @@ final class Countdown {
     }
 
     private static func panel(_ frame: CGRect, _ content: some View) -> NSPanel {
-        let host = FirstMouseHost(rootView: content)
+        let host = FirstMouseHostingView(content)
         host.safeAreaRegions = []
         let panel = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .screenSaver
@@ -68,11 +68,6 @@ final class Countdown {
         panel.setFrame(frame, display: false)
         return panel
     }
-}
-
-/// The ring must react to the first click although Karecik is not the active app.
-private final class FirstMouseHost<Content: View>: NSHostingView<Content> {
-    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
 struct CountdownRing: View {

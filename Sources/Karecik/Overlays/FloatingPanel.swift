@@ -23,6 +23,8 @@ final class FloatingPanel: NSPanel {
 }
 
 /// Controls that react to the first click while another app is in front.
-final class FirstMouseHostingView<Content: View>: NSHostingView<Content> {
+/// Not generic: Swift 6.3 crashes on the deinit of a generic hosting view in release builds.
+final class FirstMouseHostingView: NSHostingView<AnyView> {
+    convenience init(_ content: some View) { self.init(rootView: AnyView(content)) }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }

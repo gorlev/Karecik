@@ -28,7 +28,7 @@ final class ControlPanel: NSPanel {
             .floatingSurface(cornerRadius: cornerRadius)
             .onGeometryChange(for: CGSize.self, of: { $0.size }, action: { [weak self] in self?.fit($0) })
             .padding(Self.margin)
-        let host = FirstClickHostingView(rootView: root)
+        let host = FirstMouseHostingView(root)
         host.sizingOptions = []
         contentView = host
         fit(CGSize(width: host.fittingSize.width - 2 * Self.margin, height: host.fittingSize.height - 2 * Self.margin))
@@ -48,11 +48,6 @@ final class ControlPanel: NSPanel {
     }
 
     func present() { makeKeyAndOrderFront(nil) }
-}
-
-/// Buttons react to the first click even while another app has the keyboard.
-private final class FirstClickHostingView<Content: View>: NSHostingView<Content> {
-    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
 extension ScreenArea {

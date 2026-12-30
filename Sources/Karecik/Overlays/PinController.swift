@@ -50,7 +50,7 @@ final class PinController: NSObject {
     private func addControls() {
         func place<V: View>(_ content: V, size: CGSize, x: NSLayoutXAxisAnchor, y: NSLayoutYAxisAnchor,
                             _ constraint: (NSView) -> [NSLayoutConstraint], hover: Bool = true) {
-            let host = FirstMouseHostingView(rootView: content)
+            let host = FirstMouseHostingView(content)
             host.sizingOptions = []
             host.translatesAutoresizingMaskIntoConstraints = false
             host.alphaValue = hover ? 0 : 1
