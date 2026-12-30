@@ -58,6 +58,13 @@ extension EditorModel {
         }
     }
 
+    /// Where e-mails, card numbers, keys, and the like stand, with a little room around them.
+    static func sensitiveAreas(in text: RecognizedText, frame: CGRect) -> [CGRect] {
+        text.lines.flatMap { line in
+            SensitivePatterns.matches(in: line.text).compactMap { line.box($0.range) }
+        }.map { $0.insetBy(dx: -$0.height * 0.15, dy: -$0.height * 0.12).integral.intersection(frame) }
+    }
+
     /// Finds e-mails, card numbers, keys, and the like, and covers them one after another.
     func hideSensitive() {
         guard !busy else { return }
@@ -69,9 +76,7 @@ extension EditorModel {
                 Toast.show(String(localized: "Could not read the text"), symbol: "exclamationmark.triangle"); return
             }
             guard shot.base === base else { return }
-            let rects = result.lines.flatMap { line in
-                SensitivePatterns.matches(in: line.text).compactMap { line.box($0.range) }
-            }.map { $0.insetBy(dx: -$0.height * 0.15, dy: -$0.height * 0.12).integral.intersection(frame) }
+            let rects = Self.sensitiveAreas(in: result, frame: frame)
             // Running it twice must not stack covers.
             let covered = shot.annotations.filter { $0.kind == .redact }.map(\.rect)
             let fresh = rects.filter { r in !r.isEmpty && !covered.contains { $0.contains(r.insetBy(dx: 2, dy: 2)) } }
