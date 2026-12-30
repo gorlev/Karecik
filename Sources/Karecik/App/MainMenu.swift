@@ -2,10 +2,9 @@ import AppKit
 
 /// The menu bar while a window is open.
 enum MainMenu {
-    /// `editing` takes the place of the plain Edit menu. The editor passes its own menus here.
-    static func make(editing: [NSMenu]? = nil) -> NSMenu {
+    static func make() -> NSMenu {
         let bar = NSMenu()
-        for menu in [app(), file()] + (editing ?? [edit()]) + [view(), window(), help()] { bar.addItem(menu.asItem) }
+        for menu in [app(), file()] + EditorMenus.make() + [window(), help()] { bar.addItem(menu.asItem) }
         return bar
     }
 
@@ -33,25 +32,6 @@ enum MainMenu {
         menu.delegate = FileMenu.shared
         FileMenu.shared.menuNeedsUpdate(menu)
         return menu
-    }
-
-    static func edit() -> NSMenu {
-        NSMenu(String(localized: "Edit"), items: [
-            system(String(localized: "Undo"), Selector(("undo:")), "z"),
-            system(String(localized: "Redo"), Selector(("redo:")), "z", [.command, .shift]),
-            nil,
-            system(String(localized: "Cut"), #selector(NSText.cut(_:)), "x"),
-            system(String(localized: "Copy"), #selector(NSText.copy(_:)), "c"),
-            system(String(localized: "Paste"), #selector(NSText.paste(_:)), "v"),
-            system(String(localized: "Delete"), #selector(NSText.delete(_:))),
-            system(String(localized: "Select All"), #selector(NSText.selectAll(_:)), "a"),
-        ])
-    }
-
-    private static func view() -> NSMenu {
-        NSMenu(String(localized: "View"), items: [
-            system(String(localized: "Enter Full Screen"), #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control]),
-        ])
     }
 
     private static func window() -> NSMenu {
@@ -101,7 +81,7 @@ private final class FileMenu: NSObject, NSMenuDelegate {
             ActionMenuItem(.showLibrary, key: "l", modifiers: [.command, .shift]),
             nil,
             NSMenuItem(title: String(localized: "Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"),
-        ]
+        ] + EditorMenus.fileItems()
         items.forEach { menu.addItem($0 ?? .separator()) }
     }
 }

@@ -13,6 +13,7 @@ struct Snapshot {
 }
 
 enum Snapshots {
+    static let isRunning = CommandLine.arguments.contains("--snapshot")
     static var all: [Snapshot] {
         EditorController.snapshots + CaptureService.snapshots + ScreenRecorder.snapshots + ScrollCapture.snapshots
             + LibraryController.snapshots + PinController.snapshots + PreviewThumbnail.snapshots + Toast.snapshots

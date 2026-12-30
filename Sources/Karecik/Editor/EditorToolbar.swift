@@ -22,7 +22,7 @@ struct EditorToolbar: View {
             }
             MoreMenu(model: model, hidden: Tool.allCases.filter(hidden.contains), pill: pill)
             separator
-            action("pin", Text("Pin to screen (⌘⇧T)")) { model.controller?.pinPicture(nil) }
+            action("pin", Text("Pin to screen (⌥⌘P)")) { model.controller?.pinPicture(nil) }
             if AppSettings.shared.uploadKind != .off {
                 action("icloud.and.arrow.up", Text("Upload and copy link (⌘⇧U)")) { model.controller?.uploadPicture(nil) }
             }

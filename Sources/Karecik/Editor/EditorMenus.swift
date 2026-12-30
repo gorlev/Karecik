@@ -13,7 +13,7 @@ enum EditorMenus {
         [item(String(localized: "Save"), #selector(Editor.saveDocument), "s"),
          item(String(localized: "Save As…"), #selector(Editor.saveDocumentAs), "s", [.command, .shift]),
          item(String(localized: "Upload and Copy Link"), #selector(Editor.uploadPicture), "u", [.command, .shift]),
-         item(String(localized: "Pin to Screen"), #selector(Editor.pinPicture), "t", [.command, .shift]),
+         item(String(localized: "Pin to Screen"), #selector(Editor.pinPicture), "p", [.command, .option]),
          .separator(),
          item(String(localized: "Print…"), #selector(Editor.printDocument), "p")]
     }

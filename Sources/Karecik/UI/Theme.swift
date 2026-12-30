@@ -21,7 +21,12 @@ extension View {
     /// Floating bar or card: Liquid Glass on macOS 26, material before that.
     @ViewBuilder func floatingSurface(cornerRadius: CGFloat = Theme.radius) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        if #available(macOS 26, *) {
+        if Snapshots.isRunning {
+            // Glass and materials need the window server, so off-screen renders get a plain fill.
+            background(Color(nsColor: .controlBackgroundColor), in: shape)
+                .overlay(shape.strokeBorder(.primary.opacity(0.1)))
+                .shadow(color: .black.opacity(0.18), radius: 14, y: 5)
+        } else if #available(macOS 26, *) {
             glassEffect(.regular, in: shape)
         } else {
             background(.regularMaterial, in: shape)
