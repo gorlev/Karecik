@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Builds Karecik for both kinds of Mac and packs each into its own disk image:
 #   dist/Karecik-AppleSilicon.dmg and dist/Karecik-Intel.dmg
-# The apps are signed ad hoc unless SIGN_IDENTITY names a certificate.
+# Signed with the certificate from tools/make_certificate.sh, or ad hoc without one.
 set -euo pipefail
 cd "${0:A:h:h}"
-export SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+[[ -f "${SIGNING_FOLDER:-$HOME/Library/Application Support/Karecik Signing}/signing.keychain-db" ]] || export SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 
 work=$(mktemp -d)
 trap 'hdiutil detach -quiet "$work/volume" 2>/dev/null || true; rm -rf "$work"' EXIT
@@ -17,6 +17,7 @@ pack() {
   ./build.sh --$arch
   [[ "$(lipo -archs $binary)" == $arch ]] || { echo "expected $arch"; exit 1; }
   if grep -aq "$HOME" $binary; then echo "the binary contains paths from this Mac"; exit 1; fi
+  if codesign -dvv dist/Karecik.app 2>&1 | grep -q "Apple Development"; then echo "signed with a personal certificate"; exit 1; fi
 
   hdiutil create -quiet -size 80m -fs HFS+ -volname Karecik "$work/$arch.dmg"
   hdiutil attach -quiet -nobrowse -noautoopen -mountpoint "$work/volume" "$work/$arch.dmg"

@@ -33,7 +33,7 @@ ONLY=editor .build/debug/Karecik --snapshot build/shots
 
 1. With every change a user would notice, add a line under *Unreleased* in `CHANGELOG.md`, in *Added*, *Changed*, or *Fixed*.
 2. To release, rename *Unreleased* to the new version with its date, start an empty *Unreleased*, update the links at the bottom, and update `VERSION`.
-3. Push the tag, for example `v1.0.1`. The release job tests, builds `Karecik-AppleSilicon.dmg` and `Karecik-Intel.dmg`, and drafts a release with the notes from the changelog.
-4. Try the disk images from the draft, then publish it.
+3. Push `main` and run `tools/release.sh`. It tests, builds `Karecik-AppleSilicon.dmg` and `Karecik-Intel.dmg`, and drafts a release with the notes from the changelog.
+4. Try the disk images from the draft, then publish it. That creates the tag.
 
-`tools/make_dmg.sh` builds the same two disk images locally.
+`tools/make_dmg.sh` builds only the disk images. Releases are signed with one self-signed certificate, made once by `tools/make_certificate.sh` and kept outside the repository, so macOS keeps the Screen Recording permission across updates.
