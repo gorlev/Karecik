@@ -3,7 +3,19 @@ import KarecikKit
 
 /// One window per open screenshot.
 final class EditorController {
-    static var snapshots: [Snapshot] { [] }
+    private static var open: [EditorWindowController] = []
+
     /// `item` is the library entry to keep up to date while editing.
-    static func open(_ shot: Shot, item: LibraryItem? = nil) {}
+    static func open(_ shot: Shot, item: LibraryItem? = nil) {
+        if let item, let existing = open.first(where: { $0.item?.id == item.id }) {
+            NSApp.activate()
+            existing.window?.makeKeyAndOrderFront(nil)
+            return
+        }
+        let controller = EditorWindowController(shot, item: item)
+        open.append(controller)
+        controller.present(offset: CGFloat(open.count - 1).truncatingRemainder(dividingBy: 6) * 24)
+    }
+
+    static func closed(_ controller: EditorWindowController) { open.removeAll { $0 === controller } }
 }
